@@ -789,7 +789,7 @@ const s=this.S[i],tg=s.target,name=(ANIM.find(a=>a[0]===tg.e)||['',''])[1];
 const ch=Math.max(54,(H-TOP)*.13),cy=TOP+ch*.62,fz=Math.max(18,Math.min(U*5,L.w/11));
 ctx.fillStyle='rgba(255,246,230,.95)';rr(L.x0+L.w*.06,cy-ch/2,L.w*.88,ch,ch/2);ctx.fill();
 drawE(tg.e,L.x0+L.w*.06+ch*.55,cy,ch*.38);
-ctx.font=`800 ${fz}px ${FONT}`;ctx.fillStyle='#0f3d2a';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(`${name} toping!`,L.cx+ch*.3,cy+2);
+const tl=L.x0+L.w*.06+ch*.98,tr2=L.x1-L.w*.06-ch*.3,tt=`${name} toping!`;let f2=fz;ctx.font=`800 ${f2}px ${FONT}`;const tw=ctx.measureText(tt).width;if(tw>tr2-tl){f2*=(tr2-tl)/tw;ctx.font=`800 ${f2}px ${FONT}`}ctx.fillStyle='#0f3d2a';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(tt,(tl+tr2)/2,cy+2);
 for(const it of s.items){
 const win=s.wait>0&&it===s.win,sc=win?1.25+.1*Math.sin(G.clock*12):1;
 circ(it.x,it.y,it.r*1.15,win?'rgba(255,214,64,.45)':'rgba(255,255,255,.16)');
