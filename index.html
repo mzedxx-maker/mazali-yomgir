@@ -94,6 +94,7 @@ button:focus-visible{outline:3px solid var(--y);outline-offset:2px}
 <div class="opts">
 <div class="opt"><span>Necha kishi</span><div class="seg" data-k="players"><button data-v="1">1 kishi</button><button data-v="2">2 kishi</button><button data-v="3">3 kishi</button></div></div>
 <div class="opt"><span>Vaqt</span><div class="seg" data-k="time"><button data-v="30">30 s</button><button data-v="60">60 s</button><button data-v="90">90 s</button></div></div>
+<div class="opt"><span>Tezlik</span><div class="seg" data-k="spd"><button data-v="1">1x</button><button data-v="1.5">1,5x</button><button data-v="2">2x</button></div></div>
 </div>
 <button class="btn" id="go">Boshlash</button>
 <button class="btn ghost mouse-only" id="goMouse">Sichqoncha bilan sinash (kamerasiz)</button>
@@ -143,7 +144,7 @@ const RU={
 "Kamera Arena":"Камера Арена",
 "20 ta oʻyin — kamera oldida turib, qoʻlingiz bilan oʻynang. 2 yoshdan kattalargacha, 1–3 kishi boʻlib!":"20 игр — встаньте перед камерой и играйте руками. Для детей от 2 лет и взрослых, вместе до 3 человек!",
 "Telefon yoki noutbukni 1,5–2 metr naridan, yorugʻ joyga qoʻying. 2–3 kishida telefonni tik yoki yotiq qoʻyish mumkin — yotiq holatda joy kengroq.":"Поставьте телефон или ноутбук в 1,5–2 метрах, в светлом месте. Для 2–3 игроков телефон можно ставить вертикально или горизонтально — горизонтально просторнее.",
-"← Barcha oʻyinlar":"← Все игры","Nimani tutasiz?":"Что будем ловить?","Necha kishi":"Сколько игроков","1 kishi":"1 игрок","2 kishi":"2 игрока","3 kishi":"3 игрока","Vaqt":"Время","30 s":"30 с","60 s":"60 с","90 s":"90 с",
+"← Barcha oʻyinlar":"← Все игры","Nimani tutasiz?":"Что будем ловить?","Necha kishi":"Сколько игроков","1 kishi":"1 игрок","2 kishi":"2 игрока","3 kishi":"3 игрока","Vaqt":"Время","Tezlik":"Скорость","30 s":"30 с","60 s":"60 с","90 s":"90 с",
 "Boshlash":"Начать","Sichqoncha bilan sinash (kamerasiz)":"Проверить мышкой (без камеры)","Kamera yoqilmoqda…":"Включаем камеру…",
 "Brauzer soʻrasa, kameraga ruxsat bering. Birinchi marta AI model (~8 MB) yuklanadi.":"Если браузер спросит — разрешите доступ к камере. В первый раз загрузится ИИ-модель (~8 МБ).",
 "Voy!":"Ой!","Qayta urinish":"Попробовать снова","Sichqoncha / barmoq bilan oʻynash":"Играть мышкой / пальцем","Orqaga":"Назад","Yana oʻynash":"Играть ещё","Boshqa oʻyin":"Другая игра",
@@ -215,12 +216,12 @@ const cs=getComputedStyle($('#sa'));SAT=parseFloat(cs.height)||0;SAB=parseFloat(
 TOP=SAT+Math.max(84,U*15);
 if(G)lanes();
 }
-const cfg={game:'rain',players:1,time:60,food:'olma',dif:1};
+const cfg={game:'rain',players:1,time:60,food:'olma',dif:1,spd:1};
 const DIF={spd:[.62,.78,1.1],hb:[1.5,1.35,1],rs:[1.22,1.14,1]};
 let HB=1.2;
 const PRAISE=["Barakalla!","Zoʻr!","Ajoyib!","Qoyil!","Super!","Gap yoʻq!"];
 try{Object.assign(cfg,JSON.parse(localStorage.getItem('ka_cfg')||'{}'))}catch(e){}
-cfg.dif=1;
+cfg.dif=1;if(![1,1.5,2].includes(cfg.spd))cfg.spd=1;
 const saveCfg=()=>{try{localStorage.setItem('ka_cfg',JSON.stringify(cfg))}catch(e){}};
 const foodOf=k=>FOODS.find(f=>f[0]===k)||FOODS[0];
 function sprite(e,r){
@@ -1253,7 +1254,7 @@ const s=G.score,box=$('#ovS');$('#ovI').textContent=GM.icon;
 const ov=GM.result&&GM.result();
 if(ov){$('#ovT').textContent=tr(ov.title);box.innerHTML=ov.html;$('#ovB').textContent=tr(ov.line)}
 else if(G.n===1){
-const key='ka_best_'+GM.id+'_'+cfg.time;let best=0;
+const key='ka_best_'+GM.id+'_'+cfg.time+(cfg.spd!==1?'_x'+cfg.spd:'');let best=0;
 try{best=+localStorage.getItem(key)||0}catch(e){}
 const rec=s[0]>best;if(rec)try{localStorage.setItem(key,String(s[0]))}catch(e){}
 $('#ovT').textContent=tr(s[0]===0?"Yana bir urinib koʻring":rec?"Yangi rekord!":"Ajoyib!");
@@ -1276,7 +1277,7 @@ const a=Math.ceil(G.count);G.count-=dt;const b=Math.ceil(G.count);
 if(b!==a&&b>=1&&b<=3)tone(440,.12,'square',.07);
 if(G.count<=0){G.state='play';tone(880,.3,'square',.09);float(W/2,H/2,"Boshladik!",'#ffc83d',U*10)}
 }else if(G.state==='play'){
-G.t+=dt;GM.step(dt*DIF.spd[cfg.dif||0],Math.min(G.t/G.dur,1));
+G.t+=dt;{const n=Math.ceil(cfg.spd),sd=dt*DIF.spd[cfg.dif||0]*cfg.spd/n,pp=Math.min(G.t/G.dur,1);for(let k=0;k<n&&G.state==='play';k++)GM.step(sd,pp)}
 const rem=Math.ceil(G.dur-G.t);if(rem!==G.rem){G.rem=rem;if(rem<=5&&rem>0)tone(1200,.06,'sine',.06)}
 if(G.t>=G.dur)end();
 }
