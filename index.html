@@ -317,53 +317,77 @@ if(G.slow>0)pill(W-12,SAT+12+fs*.7,`Sekin · ${Math.ceil(G.slow)}`,'#9be7ff',ss,
 else if(G.fast>0)pill(W-12,SAT+12+fs*.7,`Tez · ${Math.ceil(G.fast)}`,'#ff9a7a',ss,'right','🌶️');
 }
 });
-GAMES.push({id:'hockey',name:"Hokkey",icon:'🏒',short:"Shaybani darvozaga uring",
-desc:"Qoʻlingiz — klyushka. Shaybani tepadagi oltin darvozaga uring va pastdagi oʻz darvozangizni himoya qiling.",
-hint:()=>"Shaybani tepadagi darvozaga uring!",
-legend:()=>[['🥅','Tepadagi darvozaga gol: +3',1],['🏒','Har bir zarba: +0 — aniq uring',1],['🚫','Oʻz darvozangizga gol: −2',0]],
-start(){this.S=G.L.map((L,i)=>this.reset({},L,i*.3))},
-reset(s,L,w=.7){Object.assign(s,{x:L.cx,y:TOP+(H-TOP)*.3,vx:(rnd()-.5)*H*.5,vy:H*.32,wait:w,cd:0});return s},
+GAMES.push({id:'hockey',name:"Hokkey",icon:'🏒',short:"Bir-biringizga qarshi gol uring",maxP:2,
+desc:"Havo hokkeyi: qoʻlingiz — klyushka. Shaybani raqib darvozasiga uring, oʻz darvozangizni himoya qiling. 1 kishi — kompyuterga qarshi, 2 kishi — bir-biringizga qarshi.",
+hint:()=>G.n>1?"Chapdagi — 1-oʻyinchi, oʻngdagi — 2-oʻyinchi. Raqib darvozasiga uring!":"Shaybani oʻngdagi darvozaga uring!",
+legend:()=>[['🥅','Raqib darvozasiga gol: +1',1],['🤖','1 kishi: kompyuterga qarshi',1],['👥','2 kishi: bir-biringizga qarshi',1]],
+start(){
+const cy=(TOP+H)/2;
+this.m=[{x:W*.15,y:cy,vx:0,vy:0},{x:W*.85,y:cy,vx:0,vy:0}];
+this.bot=G.n===1;this.bs=0;this.p={x:W/2,y:cy,vx:0,vy:0,wait:1};this.serve(rnd()<.5?0:1);this.cd=0;
+},
+serve(to){const cy=(TOP+H)/2;Object.assign(this.p,{x:W/2,y:cy,vx:(to===0?-1:1)*H*.35,vy:(rnd()-.5)*H*.3,wait:.9})},
+gh(){return(H-TOP)*.42},
 step(dt,p){
-const r=R*.75,rm=R*1.2,mn=H*(.32+.25*p),mx=H*1.5;
-G.L.forEach((L,i)=>{
-const s=this.S[i],c=ctrl[i],gw=L.w*.5;
-s.cd-=dt;
-if(s.wait>0){s.wait-=dt;return}
-s.x+=s.vx*dt;s.y+=s.vy*dt;
-if(s.x<L.x0+r){s.x=L.x0+r;s.vx=Math.abs(s.vx)}
-if(s.x>L.x1-r){s.x=L.x1-r;s.vx=-Math.abs(s.vx)}
-if(s.y<TOP+r){
-if(Math.abs(s.x-L.cx)<gw/2){score(i,3,s.x,TOP+R,"GOL! +3",'#ffd84d');burst(s.x,TOP+r,'#ffd84d',20);sfx.big();this.reset(s,L);return}
-s.y=TOP+r;s.vy=Math.abs(s.vy);tone(500,.04,'square',.03);
+const P=this.p,r=R*.7,rm=R*1.2,cy=(TOP+H)/2,gh=this.gh();
+this.cd-=dt;
+// klyushkalar
+for(let k=0;k<2;k++){
+const m=this.m[k],lo=k?W/2+rm:rm,hi=k?W-rm:W/2-rm;let tx=m.x,ty=m.y;
+if(k===1&&this.bot){
+const sp=H*(1+.6*p),home={x:W*.86,y:cy};
+if(P.x>W/2-R||P.vx>0){tx=P.x+r*.6;ty=P.y}else{tx=home.x;ty=home.y+(P.y-cy)*.4}
+const dx=tx-m.x,dy=ty-m.y,d=Math.hypot(dx,dy),st=Math.min(d,sp*dt);
+tx=m.x+(d?dx/d*st:0);ty=m.y+(d?dy/d*st:0);
+}else{const c=ctrl[this.bot?0:k];if(c.seen){tx=c.x;ty=c.y}}
+tx=clamp(tx,lo,hi);ty=clamp(ty,TOP+rm,H-rm);
+m.vx=dt?(tx-m.x)/dt:0;m.vy=dt?(ty-m.y)/dt:0;m.x=tx;m.y=ty;
 }
-if(s.y>H-r){
-if(Math.abs(s.x-L.cx)<gw/2){score(i,-2,s.x,H-R*2,"Gol yedingiz −2");sfx.bad();this.reset(s,L);return}
-s.y=H-r;s.vy=-Math.abs(s.vy);
-}
-if(c.seen){
-const dx=s.x-c.x,dy=s.y-c.y,d=Math.hypot(dx,dy);
+if(P.wait>0){P.wait-=dt;return}
+P.x+=P.vx*dt;P.y+=P.vy*dt;
+const f=Math.pow(.75,dt);P.vx*=f;P.vy*=f;
+if(P.y<TOP+r){P.y=TOP+r;P.vy=Math.abs(P.vy)}
+if(P.y>H-r){P.y=H-r;P.vy=-Math.abs(P.vy)}
+const inGoal=Math.abs(P.y-cy)<gh/2;
+if(P.x<r){if(inGoal){this.goal(1);return}P.x=r;P.vx=Math.abs(P.vx);tone(500,.04,'square',.03)}
+if(P.x>W-r){if(inGoal){this.goal(0);return}P.x=W-r;P.vx=-Math.abs(P.vx);tone(500,.04,'square',.03)}
+for(const m of this.m){
+const dx=P.x-m.x,dy=P.y-m.y,d=Math.hypot(dx,dy);
 if(d<r+rm&&d>0){
-const nx=dx/d,ny=dy/d;s.x=c.x+nx*(r+rm);s.y=c.y+ny*(r+rm);
-const rel=(s.vx-c.vx)*nx+(s.vy-c.vy)*ny;
-if(rel<0){s.vx-=1.9*rel*nx;s.vy-=1.9*rel*ny}
-if(s.cd<=0){sfx.click();s.cd=.12}
+const nx=dx/d,ny=dy/d;P.x=m.x+nx*(r+rm);P.y=m.y+ny*(r+rm);
+const rel=(P.vx-m.vx)*nx+(P.vy-m.vy)*ny;
+if(rel<0){P.vx-=1.9*rel*nx;P.vy-=1.9*rel*ny}
+if(this.cd<=0){sfx.click();this.cd=.1}
 }
 }
-const sp=Math.hypot(s.vx,s.vy)||1,ns=clamp(sp,mn,mx);s.vx*=ns/sp;s.vy*=ns/sp;
-});
+const sp=Math.hypot(P.vx,P.vy)||1,ns=clamp(sp,H*.12,H*1.9);P.vx*=ns/sp;P.vy*=ns/sp;
+},
+goal(who){
+const cy=(TOP+H)/2,x=who===0?W*.75:W*.25;
+if(who===1&&this.bot){this.bs++;float(W*.25,cy,"Kompyuter gol urdi",'#ff6b5e',R*1.1);G.shake=.35;sfx.bad()}
+else{G.score[who]++;float(x,cy,"GOL!",PCOL[who],R*2.2);burst(who===0?W-R:R,cy,'#ffd84d',30);sfx.big()}
+this.serve(who===0?1:0);
 },
 paint(){
-const r=R*.75,rm=R*1.2;
-G.L.forEach((L,i)=>{
-const s=this.S[i],c=ctrl[i],gw=L.w*.5;
-ctx.fillStyle='rgba(220,240,255,.16)';ctx.fillRect(L.x0,TOP,L.w,H-TOP);
-ctx.strokeStyle='rgba(255,255,255,.35)';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(L.x0,(TOP+H)/2);ctx.lineTo(L.x1,(TOP+H)/2);ctx.stroke();
-circ(L.cx,(TOP+H)/2,Math.min(L.w,H)*.12,null,'rgba(255,255,255,.35)',2);
-ctx.fillStyle='#ffc83d';rr(L.cx-gw/2,TOP-6,gw,12,6);ctx.fill();
-ctx.fillStyle=PCOL[i];rr(L.cx-gw/2,H-8,gw,16,6);ctx.fill();
-if(s.wait<=0||Math.floor(s.wait*8)%2){const g=ctx.createRadialGradient(s.x-r*.3,s.y-r*.3,r*.1,s.x,s.y,r);g.addColorStop(0,'#555');g.addColorStop(1,'#0b0b0b');circ(s.x,s.y,r,g,'#fff',2)}
-if(c.seen){circ(c.x,c.y,rm,`rgba(${PRGB[i]},.55)`,'#fff',3);circ(c.x,c.y,rm*.45,PCOL[i],'#fff',2)}
-});
+const P=this.p,r=R*.7,rm=R*1.2,cy=(TOP+H)/2,gh=this.gh();
+ctx.fillStyle='rgba(220,240,255,.14)';ctx.fillRect(0,TOP,W,H-TOP);
+ctx.strokeStyle='rgba(255,255,255,.55)';ctx.lineWidth=3;
+ctx.beginPath();ctx.moveTo(W/2,TOP);ctx.lineTo(W/2,H);ctx.stroke();
+circ(W/2,cy,Math.min(W,H-TOP)*.14,null,'rgba(255,255,255,.55)',3);
+ctx.strokeRect(1.5,TOP,W-3,H-TOP-1.5);
+const gw=Math.max(10,U*2);
+ctx.fillStyle=PCOL[0];rr(0,cy-gh/2,gw,gh,4);ctx.fill();
+ctx.fillStyle=this.bot?'#cfd6dd':PCOL[1];rr(W-gw,cy-gh/2,gw,gh,4);ctx.fill();
+if(P.wait<=0||Math.floor(P.wait*8)%2){const g=ctx.createRadialGradient(P.x-r*.3,P.y-r*.3,r*.1,P.x,P.y,r);g.addColorStop(0,'#666');g.addColorStop(1,'#0b0b0b');circ(P.x,P.y,r,g,'#fff',2)}
+this.m.forEach((m,k)=>{const col=k&&this.bot?'#cfd6dd':PCOL[k];circ(m.x,m.y,rm,col+'aa','#fff',3);circ(m.x,m.y,rm*.45,col,'#fff',2);if(k&&this.bot)drawE('🤖',m.x,m.y,rm*.45)});
+},
+hud(y,fs){if(this.bot)pill(W-Math.max(12,U*2.5),y,String(this.bs),'#cfd6dd',fs,'right','🤖')},
+result(){
+if(!this.bot)return null;
+const s=G.score[0],b=this.bs;
+return{title:s>b?"Siz yutdingiz!":s<b?"Kompyuter yutdi":"Durang!",
+html:`<div class="sc${s>b?' win':''}" style="border-color:${PCOL[0]}"><b>${s}</b>Siz</div><div class="sc${b>s?' win':''}" style="border-color:#cfd6dd"><b>${b}</b>Kompyuter</div>`,
+line:s>b?"Ajoyib oʻyin! Yana bir raund?":"Revansh olasizmi?"};
 }
 });
 GAMES.push({id:'race',name:"Gonka",icon:'🏎️',short:"Toʻsiqlarni aylanib oʻting",
@@ -396,12 +420,12 @@ paint(t){
 const cy=H*.8;
 G.L.forEach((L,i)=>{
 const s=this.S[i],pad=L.w*.06;
-ctx.fillStyle='rgba(30,32,40,.62)';ctx.fillRect(L.x0+pad,0,L.w-pad*2,H);
+ctx.fillStyle='rgba(30,32,40,.35)';ctx.fillRect(L.x0+pad,0,L.w-pad*2,H);
 ctx.fillStyle='rgba(255,255,255,.75)';ctx.fillRect(L.x0+pad,0,4,H);ctx.fillRect(L.x1-pad-4,0,4,H);
 ctx.fillStyle='rgba(255,255,255,.5)';
 for(let y=-H*.2+s.sc;y<H;y+=H*.2)ctx.fillRect(L.cx-3,y,6,H*.09);
 for(const o of s.obs)drawE(o.e,o.x,o.y,o.r);
-if(s.inv<=0||Math.floor(s.inv*10)%2){circ(s.x,cy+R*.2,R*.95,`rgba(${PRGB[i]},.45)`);drawE('🏎️',s.x,cy,R*1.15,Math.PI/2)}
+if(s.inv<=0||Math.floor(s.inv*10)%2){circ(s.x,cy+R*.2,R*.95,`rgba(${PRGB[i]},.45)`);drawE('🏎️',s.x,cy,R*1.15,Math.PI/2)}if(ctrl[i].seen)circ(ctrl[i].x,ctrl[i].y,U*1.6,PCOL[i],'#fff',2);
 });
 }
 });
@@ -522,14 +546,14 @@ s.b=s.b.filter(b=>!b.dead);s.e=s.e.filter(e=>!e.dead);
 },
 paint(){
 const cy=H*.84;
-ctx.fillStyle='rgba(5,5,25,.5)';ctx.fillRect(0,0,W,H);
+ctx.fillStyle='rgba(5,5,25,.3)';ctx.fillRect(0,0,W,H);
 ctx.fillStyle='rgba(255,255,255,.7)';
 for(let k=0;k<40;k++){const x=(k*97.3)%W,y=((k*53.7)+G.clock*H*.08*(1+k%3))%H;ctx.fillRect(x,y,2,2)}
 G.L.forEach((L,i)=>{
 const s=this.S[i];
 ctx.fillStyle=PCOL[i];for(const b of s.b){rr(b.x-3,b.y-U*2.5,6,U*5,3);ctx.fill()}
 for(const e of s.e)drawE(e.e,e.x,e.y,e.r,e.k==='c'?Math.PI*.75:0);
-if(s.inv<=0||Math.floor(s.inv*10)%2){circ(s.x,cy+R*.5,R*.5,`rgba(${PRGB[i]},.6)`);drawE('🚀',s.x,cy,R*1.1,-Math.PI/4)}
+if(s.inv<=0||Math.floor(s.inv*10)%2){circ(s.x,cy+R*.5,R*.5,`rgba(${PRGB[i]},.6)`);drawE('🚀',s.x,cy,R*1.1,-Math.PI/4)}if(ctrl[i].seen)circ(ctrl[i].x,ctrl[i].y,U*1.6,PCOL[i],'#fff',2);
 });
 }
 });
@@ -660,9 +684,10 @@ seg.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return
 });
 function syncSetup(){
 document.querySelectorAll('.food').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.f===cfg.food)));
-document.querySelectorAll('.seg').forEach(seg=>seg.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===String(cfg[seg.dataset.k])))));
+const np=Math.min(cfg.players,GM.maxP||3);
+document.querySelectorAll('.seg').forEach(seg=>seg.querySelectorAll('button').forEach(b=>{const k=seg.dataset.k,v=k==='players'?np:cfg[k];b.setAttribute('aria-pressed',String(b.dataset.v===String(v)));if(k==='players')b.style.display=+b.dataset.v>(GM.maxP||3)?'none':''}));
 $('#sLeg').innerHTML=GM.legend().map(l=>`<li><b>${l[0]}</b><span class="${l[2]?'good':'bad'}">${l[1]}</span></li>`).join('');
-$('#sTip').textContent=cfg.players>1?`${cfg.players} kishi: ekran ${cfg.players} boʻlakka boʻlinadi, har kim oʻz boʻlagida oʻynaydi. Telefonni tik yoki yotiq qoʻyish mumkin — yotiqda joy kengroq.`:"Kameradan 1,5–2 metr narida turing, qoʻllaringiz kadrda koʻrinsin.";
+$('#sTip').textContent=np>1?`${np} kishi: ekran ${np} boʻlakka boʻlinadi, har kim oʻz boʻlagida oʻynaydi. Telefonni tik yoki yotiq qoʻyish mumkin — yotiqda joy kengroq.`:"Kameradan 1,5–2 metr narida turing, qoʻllaringiz kadrda koʻrinsin.";
 }
 function openSetup(){
 GM=GAMES.find(g=>g.id===cfg.game)||GAMES[0];
@@ -671,7 +696,7 @@ $('#foodBox').style.display=GM.food?'':'none';
 syncSetup();G.state='setup';show('setup');$('#setup').scrollTop=0;
 }
 function startGame(){
-G.n=cfg.players;lanes();
+G.n=Math.min(cfg.players,GM.maxP||3);lanes();
 Object.assign(G,{parts:[],floats:[],score:[0,0,0],t:0,dur:cfg.time,count:3.6,state:'count',seen:G.clock,shake:0,flash:0,rem:cfg.time,paused:false});
 ctrl.forEach(c=>{c.seen=false;c.last=-9});
 GM.start();
@@ -687,7 +712,9 @@ setTimeout(results,900);
 function results(){
 if(G.state!=='over')return;
 const s=G.score,box=$('#ovS');$('#ovI').textContent=GM.icon;
-if(G.n===1){
+const ov=GM.result&&GM.result();
+if(ov){$('#ovT').textContent=ov.title;box.innerHTML=ov.html;$('#ovB').textContent=ov.line}
+else if(G.n===1){
 const key='ka_best_'+GM.id+'_'+cfg.time;let best=0;
 try{best=+localStorage.getItem(key)||0}catch(e){}
 const rec=s[0]>best;if(rec)try{localStorage.setItem(key,String(s[0]))}catch(e){}
