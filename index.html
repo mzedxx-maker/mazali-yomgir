@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0f3d2a">
 <title>Kamera Arena</title>
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
 <style>
 :root{--g:#0f3d2a;--r:#e8322b;--rd:#9e1d17;--y:#ffc83d;--c:#fff6e6}
 *{box-sizing:border-box;margin:0;padding:0;min-width:0}
 html,body{height:100%}
-body{background:#071f15;color:var(--c);font:500 16px/1.4 'Baloo 2',system-ui,sans-serif;overflow:hidden;touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+body{background:#071f15;color:var(--c);font:500 16px/1.4 'Baloo 2','Nunito',system-ui,sans-serif;overflow:hidden;touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
 #cv{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
 #vid{position:fixed;left:0;top:0;width:2px;height:2px;opacity:0;pointer-events:none}
 #sa{position:fixed;left:0;top:0;width:0;height:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);pointer-events:none;visibility:hidden}
@@ -30,10 +30,10 @@ h3{font-size:18px;font-weight:800;margin:14px 0 8px;text-align:left}
 .gm i{font-style:normal;font-size:46px;line-height:1.15}
 .gm b{font-size:18px;font-weight:800;line-height:1.1}
 .gm small{font-size:13px;opacity:.75;line-height:1.25}
-.back{border:0;background:rgba(0,0,0,.3);color:var(--c);font:700 16px 'Baloo 2',system-ui,sans-serif;border-radius:12px;min-height:44px;padding:0 14px;cursor:pointer;display:block;margin-bottom:6px}
+.back{border:0;background:rgba(0,0,0,.3);color:var(--c);font:700 16px 'Baloo 2','Nunito',system-ui,sans-serif;border-radius:12px;min-height:44px;padding:0 14px;cursor:pointer;display:block;margin-bottom:6px}
 .gi{font-size:64px;line-height:1.1}
 .foods{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
-.food{border:0;cursor:pointer;background:rgba(0,0,0,.25);color:var(--c);border-radius:16px;padding:8px 2px 6px;font:700 14px/1.15 'Baloo 2',system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:80px}
+.food{border:0;cursor:pointer;background:rgba(0,0,0,.25);color:var(--c);border-radius:16px;padding:8px 2px 6px;font:700 14px/1.15 'Baloo 2','Nunito',system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:80px}
 .food i{font-style:normal;font-size:34px;line-height:1.1}
 .food[aria-pressed=true]{background:var(--c);color:var(--g);box-shadow:0 0 0 3px var(--y)}
 .opts{background:rgba(0,0,0,.22);border-radius:18px;padding:4px 14px;text-align:left;margin-top:14px}
@@ -41,10 +41,10 @@ h3{font-size:18px;font-weight:800;margin:14px 0 8px;text-align:left}
 .opt+.opt{border-top:1px solid rgba(255,246,230,.12)}
 .opt>span{font-weight:700;opacity:.85}
 .seg{display:flex;gap:4px;background:rgba(0,0,0,.3);border-radius:14px;padding:4px}
-.seg button{flex:1;border:0;background:none;color:var(--c);font:700 16px 'Baloo 2',system-ui,sans-serif;min-height:44px;padding:0 14px;border-radius:10px;cursor:pointer;white-space:nowrap}
+.seg button{flex:1;border:0;background:none;color:var(--c);font:700 16px 'Baloo 2','Nunito',system-ui,sans-serif;min-height:44px;padding:0 14px;border-radius:10px;cursor:pointer;white-space:nowrap}
 .seg button[aria-pressed=true]{background:var(--c);color:var(--g)}
 button:focus-visible{outline:3px solid var(--y);outline-offset:2px}
-.btn{display:block;width:100%;border:0;cursor:pointer;background:var(--r);color:#fff;font:800 24px 'Baloo 2',system-ui,sans-serif;min-height:60px;border-radius:18px;box-shadow:0 6px 0 var(--rd);margin-top:16px;transition:transform .1s}
+.btn{display:block;width:100%;border:0;cursor:pointer;background:var(--r);color:#fff;font:800 24px 'Baloo 2','Nunito',system-ui,sans-serif;min-height:60px;border-radius:18px;box-shadow:0 6px 0 var(--rd);margin-top:16px;transition:transform .1s}
 .btn:active{transform:translateY(4px);box-shadow:0 2px 0 var(--rd)}
 .btn.ghost{background:rgba(255,246,230,.14);box-shadow:none;font-size:20px;min-height:52px;margin-top:10px}
 .legend{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:6px 12px;margin-top:14px;text-align:left;font-size:15px;font-weight:600}
@@ -68,15 +68,20 @@ button:focus-visible{outline:3px solid var(--y);outline-offset:2px}
 @media(hover:none),(pointer:coarse){.mouse-only{display:none}}
 .mouse-tag{position:fixed;left:50%;bottom:max(12px,env(safe-area-inset-bottom));transform:translateX(-50%);background:rgba(0,0,0,.55);border-radius:12px;padding:6px 12px;font-size:14px;font-weight:700;display:none;z-index:2}
 .mouse-tag.on{display:block}
+.lang{position:fixed;top:max(10px,env(safe-area-inset-top));right:max(10px,env(safe-area-inset-right));z-index:5;display:flex;gap:3px;background:rgba(0,0,0,.4);border-radius:12px;padding:3px}
+.lang button{border:0;background:none;color:var(--c);font:700 14px 'Baloo 2','Nunito',system-ui,sans-serif;min-height:36px;padding:0 10px;border-radius:9px;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--c);color:var(--g)}
+@media(max-width:520px){#hub .card{padding-top:40px}}
 </style>
 </head>
 <body>
 <canvas id="cv"></canvas>
 <video id="vid" playsinline muted autoplay></video>
 <div id="sa"></div>
+<div class="lang" id="lang"><button data-l="uz">Oʻzbekcha</button><button data-l="ru">Русский</button></div>
 <div class="screen on" id="hub"><div class="card wide">
 <h1>Kamera Arena</h1>
-<p class="lead">15 ta oʻyin — kamera oldida turib, qoʻlingiz bilan oʻynang. 2 yoshdan kattalargacha, 1–3 kishi boʻlib!</p>
+<p class="lead">20 ta oʻyin — kamera oldida turib, qoʻlingiz bilan oʻynang. 2 yoshdan kattalargacha, 1–3 kishi boʻlib!</p>
 <div class="games" id="games"></div>
 <p class="tip">Telefon yoki noutbukni 1,5–2 metr naridan, yorugʻ joyga qoʻying. 2–3 kishida telefonni tik yoki yotiq qoʻyish mumkin — yotiq holatda joy kengroq.</p>
 </div></div>
@@ -88,7 +93,6 @@ button:focus-visible{outline:3px solid var(--y);outline-offset:2px}
 <div id="foodBox"><h3>Nimani tutasiz?</h3><div class="foods" id="foods"></div></div>
 <div class="opts">
 <div class="opt"><span>Necha kishi</span><div class="seg" data-k="players"><button data-v="1">1 kishi</button><button data-v="2">2 kishi</button><button data-v="3">3 kishi</button></div></div>
-<div class="opt"><span>Daraja</span><div class="seg" data-k="dif"><button data-v="0">Kichkintoy</button><button data-v="1">Bola</button><button data-v="2">Katta</button></div></div>
 <div class="opt"><span>Vaqt</span><div class="seg" data-k="time"><button data-v="30">30 s</button><button data-v="60">60 s</button><button data-v="90">90 s</button></div></div>
 </div>
 <button class="btn" id="go">Boshlash</button>
@@ -128,11 +132,79 @@ const cv=$('#cv'),ctx=cv.getContext('2d'),video=$('#vid');
 const BASE="https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14";
 const HAND_M="https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task";
 const PCOL=['#ff5a4e','#3fb6ff','#c08bff'],PRGB=['255,90,78','63,182,255','192,139,255'];
-const FONT="'Baloo 2',system-ui,sans-serif";
+const FONT="'Baloo 2','Nunito',system-ui,sans-serif";
 const EF="'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif";
 const rnd=Math.random,clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),pickA=a=>a[rnd()*a.length|0];
 const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
 const FOODS=[['olma','🍎','Olma'],['banan','🍌','Banan'],['bodring','🥒','Bodring'],['pomidor','🍅','Pomidor'],['fri','🍟','Kartoshka fri'],['hotdog','🌭','Hot-dog'],['burger','🍔','Burger'],['mix','🍽️','Aralash']];
+let LANG='uz';try{LANG=localStorage.getItem('ka_lang')||'uz'}catch(e){}
+const T=(uz,ru)=>LANG==='ru'?ru:uz;
+const RU={
+"Kamera Arena":"Камера Арена",
+"20 ta oʻyin — kamera oldida turib, qoʻlingiz bilan oʻynang. 2 yoshdan kattalargacha, 1–3 kishi boʻlib!":"20 игр — встаньте перед камерой и играйте руками. Для детей от 2 лет и взрослых, вместе до 3 человек!",
+"Telefon yoki noutbukni 1,5–2 metr naridan, yorugʻ joyga qoʻying. 2–3 kishida telefonni tik yoki yotiq qoʻyish mumkin — yotiq holatda joy kengroq.":"Поставьте телефон или ноутбук в 1,5–2 метрах, в светлом месте. Для 2–3 игроков телефон можно ставить вертикально или горизонтально — горизонтально просторнее.",
+"← Barcha oʻyinlar":"← Все игры","Nimani tutasiz?":"Что будем ловить?","Necha kishi":"Сколько игроков","1 kishi":"1 игрок","2 kishi":"2 игрока","3 kishi":"3 игрока","Vaqt":"Время","30 s":"30 с","60 s":"60 с","90 s":"90 с",
+"Boshlash":"Начать","Sichqoncha bilan sinash (kamerasiz)":"Проверить мышкой (без камеры)","Kamera yoqilmoqda…":"Включаем камеру…",
+"Brauzer soʻrasa, kameraga ruxsat bering. Birinchi marta AI model (~8 MB) yuklanadi.":"Если браузер спросит — разрешите доступ к камере. В первый раз загрузится ИИ-модель (~8 МБ).",
+"Voy!":"Ой!","Qayta urinish":"Попробовать снова","Sichqoncha / barmoq bilan oʻynash":"Играть мышкой / пальцем","Orqaga":"Назад","Yana oʻynash":"Играть ещё","Boshqa oʻyin":"Другая игра",
+"Sichqoncha rejimi — kursor = qoʻl":"Режим мыши — курсор = рука","AI kutubxonasi yuklanmoqda…":"Загружаем ИИ-библиотеку…","Qoʻl modeli yuklanmoqda…":"Загружаем модель руки…",
+"Kameraga ruxsat berilmadi. Safari’da: manzil satridagi «aA» → Website Settings → Camera → Allow, keyin qayta urining.":"Нет доступа к камере. В Safari: «aA» в адресной строке → Настройки веб-сайта → Камера → Разрешить, затем попробуйте снова.",
+"Kamera topilmadi. Qurilmada kamera borligini tekshiring.":"Камера не найдена. Проверьте, есть ли камера на устройстве.",
+"Kamera boshqa dastur tomonidan band. Zoom, Telegram kabi ilovalarni yopib, qayta urining.":"Камера занята другим приложением. Закройте Zoom, Telegram и т. п. и попробуйте снова.",
+"Bu oynada kamera ishlamaydi. Havolani Safari yoki Chrome’da oching.":"В этом окне камера не работает. Откройте ссылку в Safari или Chrome.",
+"AI modelni yuklab boʻlmadi. Internet aloqasini tekshirib, qayta urining.":"Не удалось загрузить ИИ-модель. Проверьте интернет и попробуйте снова.",
+"Tayyormisiz?":"Готовы?","Boshladik!":"Поехали!","Qoʻllaringizni kameraga koʻrsating":"Покажите руки камере","Kursorni oʻyin maydoniga olib keling":"Наведите курсор на поле",
+"Kameradan 1,5–2 metr narida turing, qoʻllaringiz kadrda koʻrinsin.":"Встаньте в 1,5–2 метрах от камеры, чтобы руки были в кадре.",
+"Yana bir urinib koʻring":"Попробуйте ещё раз","Yangi rekord!":"Новый рекорд!","Ajoyib!":"Отлично!","Durang!":"Ничья!","Kuchlar teng — yana bir raund?":"Силы равны — ещё раунд?","Yutqazganlar revansh oladimi?":"Проигравшие отыграются?",
+"Siz yutdingiz!":"Вы победили!","Kompyuter yutdi":"Компьютер победил","Ajoyib oʻyin! Yana bir raund?":"Отличная игра! Ещё раунд?","Revansh olasizmi?":"Реванш?",
+"Barakalla!":"Молодец!","Zoʻr!":"Здорово!","Qoyil!":"Класс!","Super!":"Супер!","Gap yoʻq!":"Нет слов!",
+"Olma":"Яблоко","Banan":"Банан","Bodring":"Огурец","Pomidor":"Помидор","Kartoshka fri":"Картошка фри","Hot-dog":"Хот-дог","Burger":"Бургер","Aralash":"Ассорти",
+"Mazali yomgʻir":"Вкусный дождь","Tushayotgan ovqatni tuting":"Лови падающую еду","Osmondan ovqat yogʻilyapti! Qoʻlingiz bilan tuting, bomba va qalampirdan ehtiyot boʻling.":"С неба падает еда! Лови её руками, но берегись бомб и перца.",
+"+1 ball":"+1 очко","6 s davomida ×2":"×2 на 6 секунд","+5 soniya":"+5 секунд","Hammasi sekinlashadi":"Всё замедляется","−2 va tezlashadi":"−2 и всё ускоряется","−3 ball":"−3 очка",
+"×2 ball!":"×2 очки!","Sekinlashuv!":"Замедление!","−2 Achchiq!":"−2 Остро!",
+"Hokkey":"Хоккей","Bir-biringizga qarshi gol uring":"Забивайте голы друг другу",
+"Havo hokkeyi: qoʻlingiz — klyushka. Shaybani raqib darvozasiga uring, oʻz darvozangizni himoya qiling. 1 kishi — kompyuterga qarshi, 2 kishi — bir-biringizga qarshi.":"Аэрохоккей: ваша рука — клюшка. Забивайте шайбу в ворота соперника и защищайте свои. 1 игрок — против компьютера, 2 игрока — друг против друга.",
+"Chapdagi — 1-oʻyinchi, oʻngdagi — 2-oʻyinchi. Raqib darvozasiga uring!":"Слева — игрок 1, справа — игрок 2. Бейте в ворота соперника!","Shaybani oʻngdagi darvozaga uring!":"Забейте шайбу в правые ворота!",
+"Raqib darvozasiga gol: +1":"Гол в ворота соперника: +1","1 kishi: kompyuterga qarshi":"1 игрок: против компьютера","2 kishi: bir-biringizga qarshi":"2 игрока: друг против друга","GOL!":"ГОЛ!","Kompyuter gol urdi":"Компьютер забил",
+"Gonka":"Гонки","Toʻsiqlarni aylanib oʻting":"Объезжайте препятствия","Mashinangiz qoʻlingiz ortidan yuradi. Toʻsiqlardan qochib, tangalarni yigʻing.":"Машина едет за вашей рукой. Объезжайте препятствия и собирайте монеты.","Qoʻlingizni chapga-oʻngga suring!":"Двигайте рукой влево-вправо!",
+"Tanga: +1":"Монета: +1","Yoqilgʻi: +3":"Топливо: +3","Toʻsiqqa urilish: −2":"Удар о препятствие: −2",
+"Shar yorish":"Лопни шарик","Sharlarni barmoq bilan yoring":"Лопайте шарики пальцем","Pastdan sharlar uchib chiqyapti. Barmogʻingiz bilan teging — yoriladi! Bomba-sharga tegmang.":"Снизу взлетают шарики. Коснитесь пальцем — лопнет! Не трогайте шарик-бомбу.","Sharlarni barmoq bilan yoring!":"Лопайте шарики пальцем!",
+"Shar: +1":"Шарик: +1","Sovgʻa: +3":"Подарок: +3","Bomba: −3":"Бомба: −3",
+"Meva kesish":"Режь фрукты","Mevalarni tez harakat bilan keshing":"Режьте фрукты быстрым взмахом","Mevalar havoga otiladi. Barmogʻingizni qilichdek tez silkitib, ularni keshing. Bombani kesmang!":"Фрукты подбрасываются вверх. Взмахните пальцем, как мечом, и разрежьте их. Не режьте бомбу!","Barmogʻingizni tez silkitib keshing!":"Режьте быстрым взмахом пальца!",
+"Kesilgan meva: +1":"Разрезанный фрукт: +1","Ananas: +2":"Ананас: +2",
+"Darvozabon":"Вратарь","Egri uchgan toʻplarni ushlang":"Ловите кручёные мячи","Toʻplar har tomondan, egri yoʻl bilan uchib keladi. Qoʻlqopingizni toʻp yoʻliga qoʻyib, darvozani qutqaring! Ketma-ket 3 ta ushlasangiz — bonus.":"Мячи летят со всех сторон по кривой. Подставьте перчатку и спасите ворота! Поймаете 3 подряд — бонус.","Qoʻlqop bilan toʻpni ushlang!":"Ловите мяч перчаткой!",
+"Ushlangan toʻp: +1":"Пойманный мяч: +1","Tez toʻp: +2":"Быстрый мяч: +2","3 ta ketma-ket: +2 bonus":"3 подряд: +2 бонус","Oʻtkazib yuborilgan gol: −1":"Пропущенный гол: −1","Gol −1":"Гол −1",
+"Kosmik jang":"Космобой","Raketa bilan dushmanni uring":"Сбивайте врагов ракетой","Raketangiz qoʻlingiz ortidan yuradi va oʻzi oʻq uzadi. Begona kemalarni urib tushiring, ular sizga tegmasin.":"Ракета летит за вашей рукой и сама стреляет. Сбивайте пришельцев и не дайте им врезаться в вас.","Raketani qoʻl bilan boshqaring!":"Управляйте ракетой рукой!",
+"Begona: +1":"Пришелец: +1","UChO: +2":"НЛО: +2","Kometa sizga tegsa: −2":"Столкновение с кометой: −2",
+"Gʻisht sindirish":"Арканоид","Toʻp bilan gʻishtlarni sindiring":"Разбивайте кирпичи мячом","Pastdagi taxtacha qoʻlingiz ortidan yuradi. Toʻpni qaytarib, tepadagi gʻishtlarni sindiring.":"Платформа внизу двигается за рукой. Отбивайте мяч и разбивайте кирпичи.","Taxtachani qoʻl bilan suring!":"Двигайте платформу рукой!",
+"Gʻisht: +1":"Кирпич: +1","Hammasini sindirish: +5":"Разбить все: +5","Toʻpni tushirib yuborish: −2":"Упустить мяч: −2",
+"Xomyak urish":"Хомяки","Chiqqan xomyakni tez uring":"Бейте выскочившего хомяка","Inlardan xomyaklar chiqadi. Qoʻlingiz bilan tez uring! Bomba chiqsa — tegmang.":"Из норок выглядывают хомяки. Быстро бейте их рукой! Если выпала бомба — не трогайте.","Chiqqan xomyakni qoʻl bilan uring!":"Бейте хомяка рукой!",
+"Xomyak: +1":"Хомяк: +1","Quyon (tez qochadi): +2":"Кролик (быстро прячется): +2",
+"Ilon":"Змейка","Ilonni barmoq bilan yetaklang":"Ведите змейку пальцем","Ilonning boshi koʻrsatkich barmogʻingiz ortidan yuradi: qoʻlni qimirlatsangiz yuradi, toʻxtatsangiz toʻxtaydi. Mevalarni yeb uzayting, kaktusdan qoching!":"Голова змейки следует за указательным пальцем: двигаете рукой — ползёт, остановились — стоит. Ешьте фрукты и растите, избегайте кактусов!","Barmogʻingizni yurgizing — ilon ergashadi!":"Ведите пальцем — змейка ползёт следом!",
+"Meva: +1 va uzayadi":"Фрукт: +1 и растёт","Yulduz: 5 s kamalak, ×2 ball":"Звезда: 5 с радуги, ×2 очки","Kaktus: −1 va qisqaradi":"Кактус: −1 и укорачивается",
+"Baliq ovi":"Рыбалка","Suzayotgan baliqlarni tuting":"Ловите плавающих рыбок","Dengizda baliqlar suzib yuribdi. Qoʻlingiz bilan teging — baliq sizniki! Meduzaga tegmang.":"В море плавают рыбки. Коснитесь рукой — рыбка ваша! Не трогайте медузу.","Baliqlarni qoʻl bilan tuting!":"Ловите рыбок рукой!",
+"Baliq: +1":"Рыбка: +1","Rangli baliq: +2":"Цветная рыбка: +2","Sakkizoyoq: +3":"Осьминог: +3","Meduza: −2":"Медуза: −2",
+"Predmetni top":"Найди предмет","Aytilgan narsani toping":"Найдите названный предмет","Tepada qaysi narsani topish kerakligi koʻrsatiladi: hayvon, meva, mashina, oʻyinchoq — 100 dan ortiq narsa aralash chiqadi! Oʻsha narsaga qoʻlingizni olib borib, biroz ushlab turing.":"Сверху показано, что нужно найти: животное, фрукт, машину, игрушку — больше 100 разных предметов вперемешку! Наведите на нужный предмет руку и немного подержите.","Kerakli narsaga qoʻlingizni qoʻying!":"Положите руку на нужный предмет!",
+"Toʻgʻri narsa: +1":"Правильный предмет: +1","3 soniyada topsangiz: +2":"Найти за 3 секунды: +2","Notoʻgʻri — hech narsa boʻlmaydi":"Ошибка — ничего страшного",
+"Hayvonlarni boqing":"Покорми зверят","Ovqatni hayvonga olib boring":"Отнесите еду зверьку","Pastdagi hayvon nima yeyishni xohlayapti? Kerakli ovqat ustida qoʻlingizni biroz ushlab turing — u qoʻlingizga yopishadi. Keyin uni hayvonga olib boring!":"Что хочет съесть зверёк внизу? Подержите руку над нужной едой — она прилипнет к руке. Потом отнесите её зверьку!","Ovqatni olib, hayvonga olib boring!":"Возьмите еду и отнесите зверьку!",
+"Toʻgʻri ovqat: +2":"Правильная еда: +2","Hayvon xursand boʻladi":"Зверёк радуется","Notoʻgʻri ovqat — joyiga qaytadi":"Не та еда — вернётся на место",
+"Raqamlarni ula":"Соедини цифры","1, 2, 3… tartibida teging":"Касайтесь по порядку 1, 2, 3…","Ekranda raqamli doirachalar bor. Ularga 1, 2, 3… tartibida qoʻlingizni teging — chiziq chiziladi va oxirida sehrli rasm paydo boʻladi! Raqamlarni oʻrganish uchun.":"На экране кружки с цифрами. Касайтесь их по порядку 1, 2, 3… — рисуется линия, а в конце появляется волшебная картинка! Учим цифры.","1 dan boshlab tartib bilan teging!":"Касайтесь по порядку, начиная с 1!",
+"Toʻgʻri raqam: +1":"Правильная цифра: +1","Rasmni tugatish: +3":"Готовая картинка: +3","Xato raqam — hech narsa boʻlmaydi":"Не та цифра — ничего страшного",
+"Sehrli oyna":"Волшебное окно","Oynani artib, yashiringan hayvonni toping":"Протрите окно и найдите зверька","Oyna tuman bilan qoplangan, orqasida hayvon yashiringan! Qoʻlingizni oynada u yoqdan bu yoqqa yurgizib arting — kim yashiringanini toping.":"Окно запотело, а за ним спрятался зверёк! Протирайте окно рукой туда-сюда — узнайте, кто там.","Qoʻlingiz bilan oynani arting!":"Протирайте окно рукой!",
+"Oynani toʻliq artish: +3":"Протереть окно полностью: +3","Har safar yangi hayvon":"Каждый раз новый зверёк",
+"Pianino":"Пианино","Tushayotgan notalarni chaling":"Играйте падающие ноты","Rangli notalar pastga tushadi. Nota oʻz klavishiga yetganda, oʻsha klavishga qoʻlingizni qoʻying — musiqa chaladi! Klavishlarni oʻzingiz ham chalib koʻring.":"Цветные ноты падают вниз. Когда нота дойдёт до клавиши, положите на неё руку — зазвучит музыка! Можно играть и самим.","Nota klavishga yetganda — bosing!":"Жмите клавишу, когда нота дойдёт!",
+"Oʻz vaqtida chalingan nota: +1":"Нота вовремя: +1","Klavishlar har doim chaladi":"Клавиши звучат всегда",
+"Qurbaqa ovi":"Голодная лягушка","Pashshalarni koʻrsating — qurbaqa yeydi":"Покажите мух — лягушка съест","Qurbaqacha och qoldi! Uchib yurgan pashshaga qoʻlingizni teging — qurbaqa uzun tili bilan uni ushlab oladi. Asalarini koʻrsatmang, u chaqadi!":"Лягушонок проголодался! Коснитесь рукой летающей мухи — лягушка поймает её длинным языком. Не показывайте пчелу — она жалит!","Pashshaga qoʻlingizni teging!":"Коснитесь мухи рукой!",
+"Pashsha: +1":"Муха: +1","Kapalak: +2":"Бабочка: +2","Asalari: −1":"Пчела: −1",
+"Tuxum tutish":"Лови яйца","Savatcha bilan tuxumlarni tuting":"Ловите яйца корзинкой","Tovuqlar tuxum qoʻymoqda! Savatcha qoʻlingiz ortidan yuradi — tushayotgan tuxumlarni tuting. Toshni tutmang!":"Курочки несут яйца! Корзинка следует за рукой — ловите падающие яйца. Камни не ловите!","Savatchani qoʻl bilan suring!":"Двигайте корзинку рукой!",
+"Tuxum: +1":"Яйцо: +1","Joʻja: +2":"Цыплёнок: +2","Oltin tuxum: +3":"Золотое яйцо: +3","Tosh: −1":"Камень: −1",
+"Minora":"Башня","Kubiklarni ustma-ust taxlang":"Ставьте кубики друг на друга","Tepada kubik u yoqdan bu yoqqa yuradi. Unga qoʻlingizni tekkizing — kubik pastga tushadi. Kubiklarni bir-birining ustiga aniq qoʻyib, baland minora quring!":"Наверху кубик ездит туда-сюда. Коснитесь его рукой — кубик упадёт. Ставьте кубики ровно друг на друга и постройте высокую башню!","Yurgan kubikka qoʻl tekkizing!":"Коснитесь движущегося кубика!",
+"Har bir kubik: +1":"Каждый кубик: +1","Juda aniq qoʻyilsa: +2":"Идеально ровно: +2","Tushib ketsa — yangi minora":"Упал — новая башня","Yangi minora!":"Новая башня!",
+"Ranglar":"Цвета","Faqat aytilgan rangni tuting":"Ловите только нужный цвет","Tepada qaysi rang kerakligi yoziladi: qizil, sariq, koʻk yoki yashil. Faqat oʻsha rangdagi narsalarni tuting! Ranglarni oʻrganish uchun.":"Сверху написано, какой цвет нужен: красный, жёлтый, синий или зелёный. Ловите только предметы этого цвета! Учим цвета.","Faqat aytilgan rangni tuting!":"Ловите только нужный цвет!",
+"Toʻgʻri rang: +1":"Правильный цвет: +1","Rang har 10 soniyada almashadi":"Цвет меняется каждые 10 секунд","Boshqa rang: −1":"Другой цвет: −1"
+};
+const RUP=[['Super darvozabon!','Супер-вратарь!'],['Voy! Chaqdi','Ай! Ужалила'],['Gol yedingiz','Пропущен гол'],['Ushladi!','Поймал!'],['Ketma-ket:','Подряд:'],['Sekin ·','Медленно ·'],['Tez ·','Быстро ·'],['Topdingiz!','Нашёл!'],['Tez!','Быстро!'],['Mazza!','Вкусно!'],['Barakalla!','Молодец!'],['Topildi!','Нашёлся!'],['Aniq!','Точно!'],['Kamalak!','Радуга!'],['Hammasi!','Все!'],['Avariya','Авария'],['GOL!','ГОЛ!'],['Toza!','Чисто!'],['Bonk!','Бум!']];
+function tr(s){if(LANG!=='ru'||typeof s!=='string')return s;if(RU[s])return RU[s];let o=s;for(const[a,b]of RUP)if(o.includes(a))o=o.split(a).join(b);return o}
 let W=0,H=0,U=1,R=30,SAT=0,SAB=0,DPR=1,TOP=80;
 const SPR=new Map();
 function resize(){
@@ -144,10 +216,11 @@ TOP=SAT+Math.max(84,U*15);
 if(G)lanes();
 }
 const cfg={game:'rain',players:1,time:60,food:'olma',dif:1};
-const DIF={spd:[.62,.85,1.1],hb:[1.5,1.2,1],rs:[1.22,1.08,1]};
+const DIF={spd:[.62,.78,1.1],hb:[1.5,1.35,1],rs:[1.22,1.14,1]};
 let HB=1.2;
 const PRAISE=["Barakalla!","Zoʻr!","Ajoyib!","Qoyil!","Super!","Gap yoʻq!"];
 try{Object.assign(cfg,JSON.parse(localStorage.getItem('ka_cfg')||'{}'))}catch(e){}
+cfg.dif=1;
 const saveCfg=()=>{try{localStorage.setItem('ka_cfg',JSON.stringify(cfg))}catch(e){}};
 const foodOf=k=>FOODS.find(f=>f[0]===k)||FOODS[0];
 function sprite(e,r){
@@ -163,12 +236,14 @@ const sp=sprite(e,r),s=sp.width/DPR;
 ctx.save();ctx.globalAlpha=alpha;ctx.translate(x,y);ctx.rotate(rot);if(flip)ctx.scale(-1,1);ctx.drawImage(sp,-s/2,-s/2,s,s);ctx.restore();
 }
 function txt(s,x,y,size,col){
+s=tr(s);
 ctx.font=`800 ${size}px ${FONT}`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.lineJoin='round';
 ctx.lineWidth=size*.16;ctx.strokeStyle='rgba(0,0,0,.55)';ctx.strokeText(s,x,y);ctx.fillStyle=col;ctx.fillText(s,x,y);
 }
 function rr(x,y,w,h,r){r=Math.min(r,w/2,h/2);ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()}
 function circ(x,y,r,fill,stroke,lw){ctx.beginPath();ctx.arc(x,y,Math.max(.5,r),0,7);if(fill){ctx.fillStyle=fill;ctx.fill()}if(stroke){ctx.lineWidth=lw||2;ctx.strokeStyle=stroke;ctx.stroke()}}
 function pill(x,y,s,col,size,align,icon){
+s=tr(s);
 ctx.font=`800 ${size}px ${FONT}`;
 const pad=icon?size*1.2:0,w=ctx.measureText(s).width+size*.9+pad,h=size*1.35;
 const x0=align==='left'?x:align==='right'?x-w:x-w/2;
@@ -200,7 +275,7 @@ click:()=>tone(700,.05,'square',.05,1100),
 shoot:()=>tone(1200,.05,'square',.025,600),
 };
 let lib=null,handLM=null;
-const setLoad=t=>{$('#ldT').textContent=t};
+const setLoad=t=>{$('#ldT').textContent=tr(t)};
 async function loadLib(){try{return await import(BASE+'/vision_bundle.mjs')}catch(e){return await import(BASE)}}
 async function ensureModel(){
 if(handLM)return;
@@ -280,6 +355,7 @@ r*=HB;
 for(const h of hands){if(l!=null&&h.l!==l)continue;for(const q of h.tips)if(Math.hypot(x-q.x,y-q.y)<r)return h;if(Math.hypot(x-h.x,y-h.y)<r*.6+h.r*.4)return h}
 return null;
 }
+function handIn(l,x0,y0,x1,y1){for(const h of hands){if(l!=null&&h.l!==l)continue;if([h,...h.tips].some(q=>q.x>=x0&&q.x<=x1&&q.y>=y0&&q.y<=y1))return h}return null}
 function segDist(px,py,ax,ay,bx,by){const dx=bx-ax,dy=by-ay,l=dx*dx+dy*dy||1;const t=clamp(((px-ax)*dx+(py-ay)*dy)/l,0,1);return Math.hypot(px-ax-dx*t,py-ay-dy*t)}
 function burst(x,y,col,n=12,size=R){
 for(let i=0;i<n;i++){
@@ -298,7 +374,7 @@ if(pts<0){G.shake=Math.max(G.shake,.35);G.flash=Math.max(G.flash,.35)}
 const GAMES=[];
 GAMES.push({id:'rain',name:"Mazali yomgʻir",icon:'🍔',short:"Tushayotgan ovqatni tuting",
 desc:"Osmondan ovqat yogʻilyapti! Qoʻlingiz bilan tuting, bomba va qalampirdan ehtiyot boʻling.",
-food:true,marks:true,hint:()=>`Qoʻlingiz bilan ${foodOf(cfg.food)[1]} tuting!`,
+food:true,marks:true,hint:()=>T(`Qoʻlingiz bilan ${foodOf(cfg.food)[1]} tuting!`,`Ловите рукой: ${foodOf(cfg.food)[1]}!`),
 legend:()=>[[foodOf(cfg.food)[1],'+1 ball',1],['⭐','6 s davomida ×2',1],['⏰','+5 soniya',1],['🧊','Hammasi sekinlashadi',1],['🌶️','−2 va tezlashadi',0],['💣','−3 ball',0]],
 SP:{star:['⭐','255,214,64'],clock:['⏰','120,230,140'],ice:['🧊','120,210,255'],chili:['🌶️','255,70,50'],bomb:['💣','255,60,40']},
 start(){this.items=[];this.lt=G.L.map((_,i)=>.1+.2*i);G.slow=G.fast=0;G.mult=[0,0,0]},
@@ -415,7 +491,7 @@ result(){
 if(!this.bot)return null;
 const s=G.score[0],b=this.bs;
 return{title:s>b?"Siz yutdingiz!":s<b?"Kompyuter yutdi":"Durang!",
-html:`<div class="sc${s>b?' win':''}" style="border-color:${PCOL[0]}"><b>${s}</b>Siz</div><div class="sc${b>s?' win':''}" style="border-color:#cfd6dd"><b>${b}</b>Kompyuter</div>`,
+html:`<div class="sc${s>b?' win':''}" style="border-color:${PCOL[0]}"><b>${s}</b>${T('Siz','Вы')}</div><div class="sc${b>s?' win':''}" style="border-color:#cfd6dd"><b>${b}</b>${T('Kompyuter','Компьютер')}</div>`,
 line:s>b?"Ajoyib oʻyin! Yana bir raund?":"Revansh olasizmi?"};
 }
 });
@@ -503,7 +579,7 @@ const c=ctrl[i],tr=this.tr[i];
 if(c.seen){tr.push({x:c.tx,y:c.ty,t:G.t});
 const sp=Math.hypot(c.tx-c.px,c.ty-c.py)/Math.max(dt,1e-3);
 if(sp>H*1.1)for(const f of this.items)if(f.l===i&&!f.dead&&segDist(f.x,f.y,c.px,c.py,c.tx,c.ty)<f.r*HB)this.cut(f);
-if(cfg.dif===0)for(const f of this.items)if(f.l===i&&!f.dead&&f.t!=='x'&&tipTouch(f.x,f.y,f.r*.8,i))this.cut(f);
+if(cfg.dif<=1)for(const f of this.items)if(f.l===i&&!f.dead&&f.t!=='x'&&tipTouch(f.x,f.y,f.r*.8,i))this.cut(f);
 }
 while(tr.length&&G.t-tr[0].t>.18)tr.shift();
 }
@@ -610,7 +686,7 @@ start(){this.S=G.L.map(L=>({x:L.cx,bx:L.cx,by:0,vx:0,vy:0,stuck:.9,br:this.brick
 step(dt,p){
 const py=H*.88,rb=Math.max(9,R*.38),spd=H*(.55+.3*p);
 G.L.forEach((L,i)=>{
-const s=this.S[i],c=ctrl[i],pw=Math.max(R*3,L.w*.3)*(cfg.dif===0?1.3:1);
+const s=this.S[i],c=ctrl[i],pw=Math.max(R*3,L.w*.3)*(cfg.dif<=1?1.3:1);
 if(c.seen)s.x+=(clamp(c.x,L.x0+pw/2,L.x1-pw/2)-s.x)*Math.min(1,dt*16);
 if(s.stuck>0){s.stuck-=dt;s.bx=s.x;s.by=py-rb-8;if(s.stuck<=0){s.vx=(rnd()-.5)*spd*.8;s.vy=-spd}return}
 const sp=Math.hypot(s.vx,s.vy)||1;s.vx*=spd/sp;s.vy*=spd/sp;
@@ -631,7 +707,7 @@ if(s.by>H+rb){score(i,-2,s.x,py-R*1.5);sfx.bad();s.stuck=.9}
 paint(){
 const py=H*.88,rb=Math.max(9,R*.38);
 G.L.forEach((L,i)=>{
-const s=this.S[i],pw=Math.max(R*3,L.w*.3)*(cfg.dif===0?1.3:1);
+const s=this.S[i],pw=Math.max(R*3,L.w*.3)*(cfg.dif<=1?1.3:1);
 ctx.fillStyle='rgba(0,0,0,.28)';ctx.fillRect(L.x0,TOP,L.w,H-TOP);
 for(const b of s.br)if(!b.dead){ctx.fillStyle=b.c;rr(b.x,b.y,b.w,b.h,4);ctx.fill();ctx.fillStyle='rgba(255,255,255,.25)';ctx.fillRect(b.x+3,b.y+2,b.w-6,b.h*.25)}
 ctx.fillStyle=PCOL[i];rr(s.x-pw/2,py-8,pw,16,8);ctx.fill();ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.stroke();
@@ -754,11 +830,11 @@ for(const b of this.bub)circ(b.x,b.y,b.r,null,'rgba(255,255,255,.5)',1.5);
 for(const f of this.items)drawE(f.e,f.x,f.y,f.r,0,f.k==='j'?'200,120,255':f.k==='o'?'255,214,64':null,1,f.k!=='j'&&f.dir>0);
 }
 });
-const ANIM=[['🐶','Itni'],['🐱','Mushukni'],['🐰','Quyonni'],['🐮','Sigirni'],['🐸','Qurbaqani'],['🐵','Maymunni'],['🦁','Sherni'],['🐘','Filni'],['🐔','Tovuqni'],['🐴','Otni'],['🐻','Ayiqni'],['🦒','Jirafani'],['🐧','Pingvinni'],['🐢','Toshbaqani'],['🦋','Kapalakni']];
-GAMES.push({id:'find',name:"Hayvonni top",icon:'🦁',short:"Aytilgan hayvonni toping",
-desc:"Tepada qaysi hayvonni topish kerakligi koʻrsatiladi. Oʻsha hayvonga qoʻlingizni olib borib, biroz ushlab turing. Kichkintoylar uchun!",
-marks:true,hint:()=>"Kerakli hayvonga qoʻlingizni qoʻying!",
-legend:()=>[['🐶','Toʻgʻri hayvon: +1',1],['⚡','3 soniyada topsangiz: +2',1],['🙂','Notoʻgʻri — hech narsa boʻlmaydi',1]],
+const ANIM=[['🐶','Itni','собаку'],['🐱','Mushukni','кошку'],['🐰','Quyonni','кролика'],['🐮','Sigirni','корову'],['🐸','Qurbaqani','лягушку'],['🐵','Maymunni','обезьяну'],['🦁','Sherni','льва'],['🐘','Filni','слона'],['🐔','Tovuqni','курицу'],['🐴','Otni','лошадь'],['🐻','Ayiqni','медведя'],['🦒','Jirafani','жирафа'],['🐧','Pingvinni','пингвина'],['🐢','Toshbaqani','черепаху'],['🦋','Kapalakni','бабочку'],['🐯','Yoʻlbarsni','тигра'],['🐼','Pandani','панду'],['🐑','Qoʻyni','овечку'],['🐐','Echkini','козу'],['🦊','Tulkini','лису'],['🐺','Boʻrini','волка'],['🐪','Tuyani','верблюда'],['🦆','Oʻrdakni','утку'],['🐟','Baliqni','рыбу'],['🐝','Asalarini','пчелу'],['🐌','Shilliqqurtni','улитку'],['🦓','Zebrani','зебру'],['🐭','Sichqonni','мышку'],['🐦','Qushchani','птичку'],['🐬','Delfinni','дельфина'],['🦀','Qisqichbaqani','краба'],['🐙','Sakkizoyoqni','осьминога'],['🦉','Boyqushni','сову'],['🚗','Mashinani','машину'],['🚌','Avtobusni','автобус'],['🚒','Oʻt oʻchirish mashinasini','пожарную машину'],['🚑','Tez yordam mashinasini','скорую помощь'],['🚓','Politsiya mashinasini','полицейскую машину'],['🚜','Traktorni','трактор'],['🚲','Velosipedni','велосипед'],['🏍️','Mototsiklni','мотоцикл'],['✈️','Samolyotni','самолёт'],['🚁','Vertolyotni','вертолёт'],['🚀','Raketani','ракету'],['🚂','Poyezdni','поезд'],['⛵','Qayiqni','лодку'],['🚢','Kemani','корабль'],['🛴','Samokatni','самокат'],['🍎','Olmani','яблоко'],['🍌','Bananni','банан'],['🍇','Uzumni','виноград'],['🍉','Tarvuzni','арбуз'],['🍓','Qulupnayni','клубнику'],['🍊','Apelsinni','апельсин'],['🍋','Limonni','лимон'],['🍐','Noʻkni','грушу'],['🍒','Olchani','вишню'],['🍑','Shaftolini','персик'],['🍍','Ananasni','ананас'],['🥝','Kivini','киви'],['🥕','Sabzini','морковку'],['🍅','Pomidorni','помидор'],['🥒','Bodringni','огурец'],['🌽','Makkajoʻxorini','кукурузу'],['🍆','Baqlajonni','баклажан'],['🥔','Kartoshkani','картошку'],['🧅','Piyozni','лук'],['🍄','Qoʻziqorinni','гриб'],['🍞','Nonni','хлеб'],['🧀','Pishloqni','сыр'],['🥚','Tuxumni','яйцо'],['🍦','Muzqaymoqni','мороженое'],['🍰','Tortni','торт'],['🍪','Pechenyeni','печенье'],['🍬','Konfetni','конфету'],['🍕','Pitsani','пиццу'],['🥛','Sutni','молоко'],['🍯','Asalni','мёд'],['⚽','Toʻpni','мяч'],['🎈','Sharni','шарик'],['🧸','Ayiqchani','плюшевого мишку'],['🪁','Varrakni','воздушного змея'],['🎁','Sovgʻani','подарок'],['📚','Kitobni','книгу'],['✏️','Qalamni','карандаш'],['🎒','Ryukzakni','рюкзак'],['⏰','Soatni','часы'],['🔑','Kalitni','ключ'],['☂️','Soyabonni','зонтик'],['👟','Krossovkani','кроссовок'],['🧦','Paypoqni','носок'],['👓','Koʻzoynakni','очки'],['🎩','Shlyapani','шляпу'],['📱','Telefonni','телефон'],['💡','Lampochkani','лампочку'],['🥁','Barabanni','барабан'],['🎸','Gitarani','гитару'],['🪥','Tish choʻtkasini','зубную щётку'],['🛏️','Karavotni','кровать'],['🪑','Stulni','стул'],['🏠','Uyni','дом'],['☀️','Quyoshni','солнце'],['🌙','Oyni','луну'],['⭐','Yulduzni','звезду'],['☁️','Bulutni','облако'],['🌈','Kamalakni','радугу'],['❄️','Qor parchasini','снежинку'],['🌸','Gulni','цветок'],['🌳','Daraxtni','дерево'],['🍁','Bargni','лист'],['🔥','Olovni','огонь'],['💧','Tomchini','каплю']];
+GAMES.push({id:'find',name:"Predmetni top",icon:'🔍',short:"Aytilgan narsani toping",
+desc:"Tepada qaysi narsani topish kerakligi koʻrsatiladi: hayvon, meva, mashina, oʻyinchoq — 100 dan ortiq narsa aralash chiqadi! Oʻsha narsaga qoʻlingizni olib borib, biroz ushlab turing.",
+marks:true,hint:()=>"Kerakli narsaga qoʻlingizni qoʻying!",
+legend:()=>[['🚗','Toʻgʻri narsa: +1',1],['⚡','3 soniyada topsangiz: +2',1],['🙂','Notoʻgʻri — hech narsa boʻlmaydi',1]],
 start(){this.S=G.L.map(L=>this.round({},L))},
 round(s,L){
 const n=L.w>U*70?6:4,cols=n===6?3:2,rows=n/cols,cw=L.w/cols,ch=(H-TOP)*.72/rows;
@@ -785,11 +861,11 @@ else if(!it.sh){it.sh=1;tone(220,.15,'triangle',.06)}
 },
 paint(){
 G.L.forEach((L,i)=>{
-const s=this.S[i],tg=s.target,name=(ANIM.find(a=>a[0]===tg.e)||['',''])[1];
+const s=this.S[i],tg=s.target,an=ANIM.find(a=>a[0]===tg.e)||['','',''],name=T(an[1],an[2]);
 const ch=Math.max(54,(H-TOP)*.13),cy=TOP+ch*.62,fz=Math.max(18,Math.min(U*5,L.w/11));
 ctx.fillStyle='rgba(255,246,230,.95)';rr(L.x0+L.w*.06,cy-ch/2,L.w*.88,ch,ch/2);ctx.fill();
 drawE(tg.e,L.x0+L.w*.06+ch*.55,cy,ch*.38);
-const tl=L.x0+L.w*.06+ch*.98,tr2=L.x1-L.w*.06-ch*.3,tt=`${name} toping!`;let f2=fz;ctx.font=`800 ${f2}px ${FONT}`;const tw=ctx.measureText(tt).width;if(tw>tr2-tl){f2*=(tr2-tl)/tw;ctx.font=`800 ${f2}px ${FONT}`}ctx.fillStyle='#0f3d2a';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(tt,(tl+tr2)/2,cy+2);
+const tl=L.x0+L.w*.06+ch*.98,tr2=L.x1-L.w*.06-ch*.3,tt=T(`${name} toping!`,`Найдите ${name}!`);let f2=fz;ctx.font=`800 ${f2}px ${FONT}`;const tw=ctx.measureText(tt).width;if(tw>tr2-tl){f2*=(tr2-tl)/tw;ctx.font=`800 ${f2}px ${FONT}`}ctx.fillStyle='#0f3d2a';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(tt,(tl+tr2)/2,cy+2);
 for(const it of s.items){
 const win=s.wait>0&&it===s.win,sc=win?1.25+.1*Math.sin(G.clock*12):1;
 circ(it.x,it.y,it.r*1.15,win?'rgba(255,214,64,.45)':'rgba(255,255,255,.16)');
@@ -847,49 +923,6 @@ drawE(f.e,f.x,f.y,R*(f.held?1.05:.85),0,f.held?'255,214,64':null);
 });
 }
 });
-GAMES.push({id:'basket',name:"Basketbol",icon:'🏀',short:"Toʻpni savatga tashlang",
-desc:"Pastdagi toʻpga qoʻlingizni pastdan yuqoriga tez silkitib uring — toʻp savatga uchadi! Savat sekin u yoqdan bu yoqqa yuradi.",
-hint:()=>"Toʻpni pastdan yuqoriga silkitib oting!",
-legend:()=>[['🏀','Savatga tushsa: +2',1],['✨','Halqaga tegmay tushsa: +3',1]],
-start(){this.S=G.L.map((L,i)=>{const s={hx:L.cx,hd:i%2?-1:1};this.reset(s,L);return s})},
-reset(s,L){Object.assign(s,{fly:false,bx:L.cx+(rnd()-.5)*L.w*.3,by:H-(H-TOP)*.14,vx:0,vy:0,swish:true,scored:false,py:0,cool:.3})},
-step(dt,p){
-const g=H*1.6,AS=[1,.85,.65][cfg.dif||0];
-G.L.forEach((L,i)=>{
-const s=this.S[i],c=ctrl[i],hr=Math.max(R*1.3,L.w*.12),hy=TOP+(H-TOP)*.24,rb=R*.75;
-s.hx+=s.hd*L.w*(.07+.1*p)*dt;if(s.hx<L.x0+hr*1.3){s.hx=L.x0+hr*1.3;s.hd=1}if(s.hx>L.x1-hr*1.3){s.hx=L.x1-hr*1.3;s.hd=-1}
-s.cool-=dt;
-if(!s.fly){
-s.by=H-(H-TOP)*.14+Math.sin(G.clock*4)*U*.6;
-if(s.cool<=0&&c.seen&&c.vy<-H*.45&&touch(s.bx,s.by,rb*1.3,i)){
-const vy=-Math.sqrt(2*g*(s.by-hy+R*1.6)),T=-vy/g+Math.sqrt(2*R*1.6/g),tx=s.hx+s.hd*L.w*(.07+.1*p)*T;
-s.vx=((tx-s.bx)/T)*AS+c.vx*.3*(1-AS);s.vy=vy*(AS+(1-AS)*clamp(-c.vy/(H*1.4),.7,1.2));s.fly=true;sfx.click();
-}
-return;
-}
-s.py=s.by;s.vy+=g*dt;s.bx+=s.vx*dt;s.by+=s.vy*dt;
-if(s.bx<L.x0+rb){s.bx=L.x0+rb;s.vx=Math.abs(s.vx)*.7}if(s.bx>L.x1-rb){s.bx=L.x1-rb;s.vx=-Math.abs(s.vx)*.7}
-for(const sx of[s.hx-hr,s.hx+hr]){const d=Math.hypot(s.bx-sx,s.by-hy);if(d<rb*.9&&d>0){const nx=(s.bx-sx)/d,ny=(s.by-hy)/d,vn=s.vx*nx+s.vy*ny;if(vn<0){s.vx-=1.6*vn*nx;s.vy-=1.6*vn*ny}s.swish=false;tone(300,.05,'square',.04)}}
-if(!s.scored&&s.vy>0&&s.py<hy&&s.by>=hy&&Math.abs(s.bx-s.hx)<hr*.85){s.scored=true;const pts=s.swish?3:2;score(i,pts,s.hx,hy-R*1.2,s.swish?"Toza! +3":"Savat! +2",'#ffd84d');burst(s.hx,hy,'#ffb02e',24);sfx.big()}
-if(s.by>H+rb*2)this.reset(s,L);
-});
-},
-paint(){
-G.L.forEach((L,i)=>{
-const s=this.S[i],hr=Math.max(R*1.3,L.w*.12),hy=TOP+(H-TOP)*.24,rb=R*.75;
-ctx.fillStyle='rgba(255,255,255,.85)';rr(s.hx-hr*1.4,hy-hr*1.5,hr*2.8,hr*1.3,6);ctx.fill();
-ctx.strokeStyle='#e8322b';ctx.lineWidth=3;ctx.strokeRect(s.hx-hr*.55,hy-hr*1.1,hr*1.1,hr*.85);
-const front=()=>{ctx.strokeStyle='#ff7a1a';ctx.lineWidth=Math.max(4,U*1.1);ctx.beginPath();ctx.ellipse(s.hx,hy,hr,hr*.22,0,0,Math.PI);ctx.stroke()};
-ctx.strokeStyle='#ff7a1a';ctx.lineWidth=Math.max(4,U*1.1);ctx.beginPath();ctx.ellipse(s.hx,hy,hr,hr*.22,0,Math.PI,Math.PI*2);ctx.stroke();
-ctx.strokeStyle='rgba(255,255,255,.8)';ctx.lineWidth=1.5;for(let k=-3;k<=3;k++){ctx.beginPath();ctx.moveTo(s.hx+k*hr/3.2,hy);ctx.lineTo(s.hx+k*hr/5,hy+hr*.9);ctx.stroke()}
-const behind=s.fly&&s.vy>0&&s.by<hy+hr;
-if(behind)drawE('🏀',s.bx,s.by,rb,s.bx*.02);
-front();
-if(!behind){if(!s.fly){ctx.strokeStyle=`rgba(${PRGB[i]},.8)`;ctx.lineWidth=3;ctx.beginPath();ctx.arc(s.bx,s.by,rb*1.4,0,7);ctx.stroke();drawE('⬆️',s.bx,s.by-rb*2.1,rb*.45)}drawE('🏀',s.bx,s.by,rb,s.bx*.02)}
-const c=ctrl[i];if(c.seen)circ(c.x,c.y,U*1.6,PCOL[i],'#fff',2);
-});
-}
-});
 const PICS=['⭐','🏠','🌙','❤️','🌈','🚗','🌸','🐟','☀️','🎈','🦋','🍦'];
 GAMES.push({id:'dots',name:"Raqamlarni ula",icon:'🔢',short:"1, 2, 3… tartibida teging",
 desc:"Ekranda raqamli doirachalar bor. Ularga 1, 2, 3… tartibida qoʻlingizni teging — chiziq chiziladi va oxirida sehrli rasm paydo boʻladi! Raqamlarni oʻrganish uchun.",
@@ -929,15 +962,255 @@ if(s.done>0){const k=Math.min(1,(2-s.done)*3);drawE(s.pic,L.cx,(TOP+H)/2,Math.mi
 });
 }
 });
-{const ORD=['rain','find','feed','dots','balloon','fish','whack','goalie','basket','fruit','snake','race','space','brick','hockey'];GAMES.sort((a,b)=>ORD.indexOf(a.id)-ORD.indexOf(b.id))}
+const PETS=['🐶','🐱','🐰','🦁','🐘','🦒','🐼','🐨','🐯','🐵','🦄','🐬','🦋','🐢','🐧','🦊'];
+GAMES.push({id:'fog',name:"Sehrli oyna",icon:'🪟',short:"Oynani artib, yashiringan hayvonni toping",
+desc:"Oyna tuman bilan qoplangan, orqasida hayvon yashiringan! Qoʻlingizni oynada u yoqdan bu yoqqa yurgizib arting — kim yashiringanini toping.",
+hint:()=>"Qoʻlingiz bilan oynani arting!",
+legend:()=>[['🪟','Oynani toʻliq artish: +3',1],['🐶','Har safar yangi hayvon',1]],
+start(){this.S=G.L.map(L=>this.fresh({},L))},
+fresh(s,L){
+const k=.5,w=Math.max(8,Math.ceil(L.w*k)),h=Math.max(8,Math.ceil((H-TOP)*k)),c=document.createElement('canvas');c.width=w;c.height=h;
+const x=c.getContext('2d'),g=x.createLinearGradient(0,0,w,h);g.addColorStop(0,'#e8f4fb');g.addColorStop(1,'#bcd7e6');x.fillStyle=g;x.fillRect(0,0,w,h);
+x.fillStyle='rgba(255,255,255,.55)';for(let i=0;i<40;i++){x.beginPath();x.arc(rnd()*w,rnd()*h,2+rnd()*w*.05,0,7);x.fill()}
+const cols=16,rows=Math.max(8,Math.round(16*(H-TOP)/L.w));
+Object.assign(s,{c,x,k,cols,rows,grid:new Uint8Array(cols*rows),pet:pickA(PETS.filter(p=>p!==s.pet)),bg:`hsl(${rnd()*360|0},70%,72%)`,prog:0,done:0,sq:0});
+return s;
+},
+wipe(s,L,px,py,r){
+const x=s.x;x.globalCompositeOperation='destination-out';x.beginPath();x.arc((px-L.x0)*s.k,(py-TOP)*s.k,r*s.k,0,7);x.fill();x.globalCompositeOperation='source-over';
+const cw=L.w/s.cols,ch=(H-TOP)/s.rows;let n=0;
+for(let j=0;j<s.rows;j++)for(let i=0;i<s.cols;i++){const id=j*s.cols+i;if(s.grid[id])continue;if(Math.hypot(L.x0+(i+.5)*cw-px,TOP+(j+.5)*ch-py)<r){s.grid[id]=1;n++}}
+return n;
+},
+step(dt,p){
+G.L.forEach((L,i)=>{
+const s=this.S[i];
+if(s.done>0){s.done-=dt;if(s.done<=0)this.fresh(s,L);return}
+let n=0;
+for(const h of hands)if(h.l===i){n+=this.wipe(s,L,h.x,h.y,h.r*1.15*HB);for(const q of h.tips.slice(0,5))n+=this.wipe(s,L,q.x,q.y,U*3*HB)}
+if(n){s.sq-=dt;if(s.sq<=0){tone(1800+rnd()*600,.04,'sine',.025);s.sq=.12}}
+s.prog=s.grid.reduce((a,b)=>a+b,0)/s.grid.length;
+if(s.prog>.8){s.done=2;score(i,3,L.cx,(TOP+H)/2-Math.min(L.w,H-TOP)*.25,"Topildi! +3",'#ffd84d');burst(L.cx,(TOP+H)/2,'#ffd84d',40,R*1.5);sfx.big()}
+});
+},
+paint(){
+G.L.forEach((L,i)=>{
+const s=this.S[i],cy=(TOP+H)/2,big=Math.min(L.w,H-TOP)*.3;
+ctx.fillStyle=s.bg;ctx.fillRect(L.x0,TOP,L.w,H-TOP);
+drawE(s.pet,L.cx,cy,big*(s.done>0?1+.08*Math.sin(G.clock*10):1));
+if(s.done<=0)ctx.drawImage(s.c,L.x0,TOP,L.w,H-TOP);
+ctx.strokeStyle='#8a5a2b';ctx.lineWidth=Math.max(6,U*1.6);ctx.strokeRect(L.x0+3,TOP+3,L.w-6,H-TOP-6);
+const bw=L.w*.6;ctx.fillStyle='rgba(0,0,0,.35)';rr(L.cx-bw/2,H-SAB-24,bw,12,6);ctx.fill();
+ctx.fillStyle=PCOL[i];rr(L.cx-bw/2,H-SAB-24,bw*Math.min(1,s.prog/.8),12,6);ctx.fill();
+});
+for(const h of hands)circ(h.x,h.y,h.r*.9,'rgba(255,255,255,.25)','#fff',2);
+}
+});
+GAMES.push({id:'piano',name:"Pianino",icon:'🎹',short:"Tushayotgan notalarni chaling",
+desc:"Rangli notalar pastga tushadi. Nota oʻz klavishiga yetganda, oʻsha klavishga qoʻlingizni qoʻying — musiqa chaladi! Klavishlarni oʻzingiz ham chalib koʻring.",
+hint:()=>"Nota klavishga yetganda — bosing!",
+legend:()=>[['🎵','Oʻz vaqtida chalingan nota: +1',1],['🎹','Klavishlar har doim chaladi',1]],
+KC:['#ff5a4e','#ffb02e','#ffd84d','#7cdc6a','#3fb6ff'],FQ:[262,294,330,392,440],
+start(){this.S=G.L.map(L=>{const k=clamp(Math.floor(L.w/(U*14)),3,5);return{k,notes:[],t:.8,lit:new Array(k).fill(0),cd:new Array(k).fill(0)}})},
+step(dt,p){
+G.L.forEach((L,i)=>{
+const s=this.S[i],kw=L.w/s.k,ky=H-(H-TOP)*.26,v=(H-TOP)*(.22+.16*p);
+s.t-=dt;if(s.t<=0){s.notes.push({c:rnd()*s.k|0,y:TOP-R*.5});s.t=(1.15-.45*p)*(.8+rnd()*.4)}
+for(let c=0;c<s.k;c++){
+s.lit[c]=Math.max(0,s.lit[c]-dt*3);s.cd[c]-=dt;
+const on=handIn(i,L.x0+c*kw,ky-R*.6,L.x0+(c+1)*kw,H);
+if(on){
+const n=s.notes.find(n=>n.c===c&&!n.hit&&n.y>ky-R*1.4);
+if(n){n.hit=true;score(i,1,L.x0+(c+.5)*kw,ky-R*.8,null,this.KC[c]);burst(L.x0+(c+.5)*kw,ky,this.KC[c],12);tone(this.FQ[c],.35,'triangle',.14);s.lit[c]=1;s.cd[c]=.35}
+else if(s.cd[c]<=0){tone(this.FQ[c],.25,'triangle',.07);s.lit[c]=.7;s.cd[c]=.45}
+}
+}
+for(const n of s.notes){n.y+=v*dt;if(n.y>H+R)n.dead=1}
+s.notes=s.notes.filter(n=>!n.dead&&!n.hit);
+});
+},
+paint(){
+G.L.forEach((L,i)=>{
+const s=this.S[i],kw=L.w/s.k,ky=H-(H-TOP)*.26;
+for(let c=0;c<s.k;c++){
+const x=L.x0+c*kw;ctx.fillStyle='rgba(255,255,255,.07)';ctx.fillRect(x+2,TOP,kw-4,ky-TOP);
+ctx.fillStyle=this.KC[c];ctx.globalAlpha=.55+.45*s.lit[c];rr(x+4,ky,kw-8,H-ky-6,14);ctx.fill();ctx.globalAlpha=1;
+ctx.strokeStyle='#fff';ctx.lineWidth=3;rr(x+4,ky,kw-8,H-ky-6,14);ctx.stroke();
+}
+ctx.strokeStyle='rgba(255,255,255,.7)';ctx.setLineDash([8,8]);ctx.beginPath();ctx.moveTo(L.x0,ky-R*.6);ctx.lineTo(L.x1,ky-R*.6);ctx.stroke();ctx.setLineDash([]);
+for(const n of s.notes){const x=L.x0+(n.c+.5)*kw;circ(x,n.y,R*.62,this.KC[n.c],'#fff',3);txt('♪',x,n.y+2,R*.8,'#fff')}
+});
+for(const h of hands)circ(h.x,h.y,Math.max(6,U*1.6),G.n>1?PCOL[h.l]:'#fff','#000',1);
+}
+});
+GAMES.push({id:'frog',name:"Qurbaqa ovi",icon:'🐸',short:"Pashshalarni koʻrsating — qurbaqa yeydi",
+desc:"Qurbaqacha och qoldi! Uchib yurgan pashshaga qoʻlingizni teging — qurbaqa uzun tili bilan uni ushlab oladi. Asalarini koʻrsatmang, u chaqadi!",
+marks:true,hint:()=>"Pashshaga qoʻlingizni teging!",
+legend:()=>[['🪰','Pashsha: +1',1],['🦋','Kapalak: +2',1],['🐝','Asalari: −1',0]],
+start(){this.S=G.L.map(L=>({bugs:[],t:.3,tg:null,full:0}))},
+step(dt,p){
+G.L.forEach((L,i)=>{
+const s=this.S[i],fx=L.cx,fy=H-(H-TOP)*.12,top=TOP+R,bot=H-(H-TOP)*.3;
+s.full=Math.max(0,s.full-dt);
+s.t-=dt;if(s.t<=0&&s.bugs.length<4){const q=rnd(),k=G.t>3&&q<.18?'b':q<.32?'f':'m';const fromL=rnd()<.5;s.bugs.push({k,e:{m:pickA(['🪰','🦟']),f:'🦋',b:'🐝'}[k],x:fromL?L.x0-R:L.x1+R,y:top+rnd()*(bot-top),vx:(fromL?1:-1)*L.w*.15,vy:0,ph:rnd()*7});s.t=(1-.4*p)*(.7+rnd()*.6)}
+const sp=(H-TOP)*(.12+.12*p);
+for(const b of s.bugs){
+if(b.caught)continue;
+b.vx+=(rnd()-.5)*sp*6*dt;b.vy+=(rnd()-.5)*sp*6*dt;const v=Math.hypot(b.vx,b.vy)||1;if(v>sp){b.vx*=sp/v;b.vy*=sp/v}
+b.x+=b.vx*dt;b.y+=b.vy*dt;
+if(b.x<L.x0+R&&b.vx<0)b.vx=Math.abs(b.vx);if(b.x>L.x1-R&&b.vx>0)b.vx=-Math.abs(b.vx);
+if(b.y<top)b.vy=Math.abs(b.vy);if(b.y>bot)b.vy=-Math.abs(b.vy);
+if(!s.tg&&touch(b.x,b.y,R*.75,i)){b.caught=true;s.tg={b,t:0}}
+}
+if(s.tg){
+const T=s.tg;T.t+=dt*3.2;
+if(T.t>=1&&!T.got){T.got=true;const b=T.b;
+if(b.k==='b'){score(i,-1,b.x,b.y,"Voy! Chaqdi −1");sfx.bad()}
+else{score(i,b.k==='f'?2:1,b.x,b.y-R,null,'#9dffb0');s.full=.5;tone(160,.12,'square',.08,90);setTimeout(()=>tone(500,.08,'sine',.07),120)}}
+if(T.t>=2){T.b.dead=1;s.tg=null}
+else if(T.t>1){const k=2-T.t;T.b.x=fx+(T.b.x-fx)*k;T.b.y=fy+(T.b.y-fy)*k}
+}
+s.bugs=s.bugs.filter(b=>!b.dead&&b.x>L.x0-R*3&&b.x<L.x1+R*3);
+});
+},
+paint(){
+G.L.forEach((L,i)=>{
+const s=this.S[i],fx=L.cx,fy=H-(H-TOP)*.12;
+ctx.fillStyle='rgba(60,160,80,.35)';ctx.beginPath();ctx.ellipse(fx,fy+R*.6,Math.min(L.w*.4,R*3),R*.8,0,0,7);ctx.fill();
+for(const b of s.bugs)drawE(b.e,b.x,b.y+Math.sin(G.clock*12+b.ph)*U*.5,R*.7,0,b.k==='b'?'255,60,40':null,1,b.vx>0);
+if(s.tg){const T=s.tg,k=T.t<1?T.t:2-T.t,tx=fx+(T.b.x-fx)*(T.t<1?k:1),ty=fy-R*.3+(T.b.y-fy+R*.3)*(T.t<1?k:1);
+ctx.strokeStyle='#ff6b8a';ctx.lineCap='round';ctx.lineWidth=Math.max(6,R*.22);ctx.beginPath();ctx.moveTo(fx,fy-R*.3);ctx.lineTo(tx,ty);ctx.stroke();circ(tx,ty,R*.18,'#ff6b8a')}
+drawE('🐸',fx,fy,R*1.7*(1+s.full*.25));
+});
+}
+});
+GAMES.push({id:'eggs',name:"Tuxum tutish",icon:'🧺',short:"Savatcha bilan tuxumlarni tuting",
+desc:"Tovuqlar tuxum qoʻymoqda! Savatcha qoʻlingiz ortidan yuradi — tushayotgan tuxumlarni tuting. Toshni tutmang!",
+hint:()=>"Savatchani qoʻl bilan suring!",
+legend:()=>[['🥚','Tuxum: +1',1],['🐣','Joʻja: +2',1],['🌟','Oltin tuxum: +3',1],['🪨','Tosh: −1',0]],
+start(){this.S=G.L.map(L=>({x:L.cx,items:[],t:.6,splat:[],hens:[0,1,2].map(k=>({x:L.x0+L.w*(.2+.3*k),ph:rnd()*7,lay:0}))}))},
+step(dt,p){
+G.L.forEach((L,i)=>{
+const s=this.S[i],c=ctrl[i],bw=Math.max(R*2.4,L.w*.26),by=H-(H-TOP)*.12,hy=TOP+R*.9;
+if(c.seen)s.x+=(clamp(c.x,L.x0+bw/2,L.x1-bw/2)-s.x)*Math.min(1,dt*16);
+s.t-=dt;if(s.t<=0){const h=pickA(s.hens),q=rnd(),k=G.t>3&&q<.12?'r':q<.2?'g':q<.32?'c':'e';h.lay=.4;s.items.push({k,e:{e:'🥚',c:'🐣',g:'🥚',r:'🪨'}[k],x:h.x,y:hy+R*.5,vy:(H-TOP)*.1,rot:0});s.t=(1.1-.45*p)*(.7+rnd()*.6)}
+for(const h of s.hens)h.lay=Math.max(0,h.lay-dt);
+for(const e of s.items){
+e.vy+=(H-TOP)*(.35+.25*p)*dt;e.y+=e.vy*dt;e.rot+=dt*2;
+if(!e.done&&e.y>by-R*.5&&e.y<by+R*.4&&Math.abs(e.x-s.x)<bw/2+R*.2*HB){
+e.done=e.dead=1;
+if(e.k==='r'){score(i,-1,e.x,by-R*1.2);sfx.bad()}
+else{const pts={e:1,c:2,g:3}[e.k];score(i,pts,e.x,by-R*1.3,null,e.k==='g'?'#ffd84d':null);burst(e.x,by-R*.3,e.k==='g'?'#ffd84d':'#fff6e6',10);pts>1?sfx.big():sfx.hit()}
+}
+if(e.y>H-R*.4&&!e.dead){e.dead=1;if(e.k!=='r'){s.splat.push({x:e.x,t:1.2});tone(150,.1,'sawtooth',.04)}}
+}
+s.items=s.items.filter(e=>!e.dead);
+for(const q of s.splat)q.t-=dt;s.splat=s.splat.filter(q=>q.t>0);
+});
+},
+paint(){
+G.L.forEach((L,i)=>{
+const s=this.S[i],bw=Math.max(R*2.4,L.w*.26),by=H-(H-TOP)*.12,hy=TOP+R*.9;
+ctx.fillStyle='#8a5a2b';ctx.fillRect(L.x0+L.w*.05,hy+R*.55,L.w*.9,8);
+for(const h of s.hens)drawE('🐔',h.x,hy-Math.abs(Math.sin(G.clock*3+h.ph))*U*.8-h.lay*U*3,R*.95,0,null,1,true);
+for(const q of s.splat)drawE('🍳',q.x,H-R*.45,R*.7,0,null,Math.min(1,q.t));
+for(const e of s.items)drawE(e.e,e.x,e.y,R*.62,e.k==='e'||e.k==='g'?Math.sin(e.rot)*.3:e.rot,e.k==='g'?'255,214,64':e.k==='r'?'255,60,40':null);
+circ(s.x,by+R*.3,bw*.55,`rgba(${PRGB[i]},.35)`);
+drawE('🧺',s.x,by,bw*.48);
+});
+}
+});
+GAMES.push({id:'tower',name:"Minora",icon:'🏗️',short:"Kubiklarni ustma-ust taxlang",
+desc:"Tepada kubik u yoqdan bu yoqqa yuradi. Unga qoʻlingizni tekkizing — kubik pastga tushadi. Kubiklarni bir-birining ustiga aniq qoʻyib, baland minora quring!",
+marks:true,hint:()=>"Yurgan kubikka qoʻl tekkizing!",
+legend:()=>[['🧱','Har bir kubik: +1',1],['🎯','Juda aniq qoʻyilsa: +2',1],['🙂','Tushib ketsa — yangi minora',1]],
+COL:['#ff5a4e','#ff9f3d','#ffd84d','#7cdc6a','#3fb6ff','#c08bff','#ff7ab8'],
+start(){this.S=G.L.map(L=>this.base({},L))},
+base(s,L){const bh=Math.max(22,(H-TOP)*.075),w=L.w*.56;Object.assign(s,{bh,stack:[{x:L.cx-w/2,w,c:this.COL[0]}],off:0,cur:null,fall:[],cd:.6,dir:1});return s},
+spawn(s,L){const top=s.stack[s.stack.length-1];s.dir*=-1;s.cur={x:s.dir>0?L.x0:L.x1-top.w,w:top.w,c:this.COL[s.stack.length%this.COL.length],drop:false,y:0,vy:0}},
+yOf(s,k){return H-SAB-8-(k+1)*s.bh+s.off},
+step(dt,p){
+G.L.forEach((L,i)=>{
+const s=this.S[i],n=s.stack.length,ty=this.yOf(s,n);
+const want=Math.max(0,(TOP+(H-TOP)*.42)-ty);s.off+=(want-0)*Math.min(1,dt*3)*(want>0?1:0);
+s.cd-=dt;
+for(const f of s.fall){f.vy+=H*2*dt;f.y+=f.vy*dt;f.rot+=f.vr*dt}s.fall=s.fall.filter(f=>f.y<H+200);
+if(!s.cur){if(s.cd<=0)this.spawn(s,L);return}
+const b=s.cur,hy=ty-s.bh*1.6;
+if(!b.drop){
+b.x+=s.dir*L.w*(.28+.25*p)*dt;if(b.x<L.x0){b.x=L.x0;s.dir=1}if(b.x+b.w>L.x1){b.x=L.x1-b.w;s.dir=-1}
+b.y=hy;
+if(s.cd<=0&&handIn(i,b.x-R*.3*HB,b.y-R*.6*HB,b.x+b.w+R*.3*HB,b.y+s.bh+R*.6*HB)){b.drop=true;b.vy=0;sfx.click()}
+return;
+}
+b.vy+=H*2.2*dt;b.y+=b.vy*dt;
+if(b.y>=ty){
+const top=s.stack[n-1],l=Math.max(b.x,top.x),r=Math.min(b.x+b.w,top.x+top.w);
+if(r-l<=4){s.fall.push({x:b.x,y:ty,w:b.w,c:b.c,vy:0,rot:0,vr:(rnd()-.5)*3});float(L.cx,ty-R,"Yangi minora!",'#fff6e6');tone(200,.25,'triangle',.06);s.cur=null;const keep=s.fall;this.base(s,L);s.fall=keep;s.cd=1;return}
+let nx=l,nw=r-l,exact=Math.abs(b.x-top.x)<Math.max(5,L.w*.015);
+if(exact){nx=top.x;nw=Math.min(top.w*1.04,L.w*.6);score(i,2,L.cx,ty-R,"Aniq! +2",'#ffd84d');tone(880,.15,'triangle',.1);burst(nx+nw/2,ty,'#ffd84d',14)}
+else{score(i,1,nx+nw/2,ty-R*.6);tone(520+n*20,.1,'triangle',.08);
+if(b.x<l)s.fall.push({x:b.x,y:ty,w:l-b.x,c:b.c,vy:0,rot:0,vr:-2});if(b.x+b.w>r)s.fall.push({x:r,y:ty,w:b.x+b.w-r,c:b.c,vy:0,rot:0,vr:2})}
+s.stack.push({x:nx,w:Math.max(nw,4),c:b.c});s.cur=null;s.cd=.45;
+}
+});
+},
+paint(){
+G.L.forEach((L,i)=>{
+const s=this.S[i];
+s.stack.forEach((b,k)=>{const y=this.yOf(s,k);if(y>H)return;ctx.fillStyle=b.c;rr(b.x,y,b.w,s.bh-2,6);ctx.fill();ctx.fillStyle='rgba(255,255,255,.3)';ctx.fillRect(b.x+4,y+3,Math.max(0,b.w-8),s.bh*.22)});
+for(const f of s.fall){ctx.save();ctx.translate(f.x+f.w/2,f.y+s.bh/2);ctx.rotate(f.rot);ctx.fillStyle=f.c;rr(-f.w/2,-s.bh/2,f.w,s.bh-2,6);ctx.fill();ctx.restore()}
+if(s.cur){const b=s.cur;ctx.fillStyle=b.c;rr(b.x,b.y,b.w,s.bh-2,6);ctx.fill();ctx.strokeStyle='#fff';ctx.lineWidth=3;ctx.stroke();if(!b.drop)drawE('👇',b.x+b.w/2,b.y-R*.7,R*.45)}
+txt(T(`${s.stack.length-1} qavat`,`Этажей: ${s.stack.length-1}`),L.cx,TOP+R*.7,Math.max(16,U*3.6),'#fff6e6');
+});
+}
+});
+const CLR=[['qizil','#ff4d4d',['🍎','🍓','🍒','❤️','🌹','🎈']],['sariq','#ffd84d',['🍌','⭐','🌻','🍋','🐥','🌽']],['koʻk','#3fa0ff',['💙','🫐','🐳','🧢','💎','🦋']],['yashil','#5fd16b',['🍏','🥒','🐸','🍀','🥦','🌲']]];
+GAMES.push({id:'colors',name:"Ranglar",icon:'🌈',short:"Faqat aytilgan rangni tuting",
+desc:"Tepada qaysi rang kerakligi yoziladi: qizil, sariq, koʻk yoki yashil. Faqat oʻsha rangdagi narsalarni tuting! Ranglarni oʻrganish uchun.",
+marks:true,hint:()=>"Faqat aytilgan rangni tuting!",
+legend:()=>[['🍎','Toʻgʻri rang: +1',1],['🌈','Rang har 10 soniyada almashadi',1],['🫐','Boshqa rang: −1',0]],
+start(){this.items=[];this.lt=G.L.map((_,i)=>.3+.2*i);this.tg=G.L.map(()=>rnd()*4|0);this.tt=G.L.map(()=>10);this.fl=G.L.map(()=>2)},
+step(dt,p){
+for(let i=0;i<G.n;i++){
+const L=G.L[i];
+this.tt[i]-=dt;this.fl[i]=Math.max(0,this.fl[i]-dt);
+if(this.tt[i]<=0){let n;do n=rnd()*4|0;while(n===this.tg[i]);this.tg[i]=n;this.tt[i]=10;this.fl[i]=2;sfx.big()}
+this.lt[i]-=dt;
+if(this.lt[i]<=0){const ci=rnd()<.45?this.tg[i]:rnd()*4|0;this.items.push({ci,e:pickA(CLR[ci][2]),l:i,x:L.x0+R*1.2+rnd()*Math.max(1,L.w-R*2.4),y:TOP-R,vy:(H-TOP)*(.18+.15*p)*(.85+rnd()*.3),rot:(rnd()-.5)*.4});this.lt[i]=(.8-.3*p)*[1,1.15,1.3][G.n-1]*(.7+rnd()*.6)}
+}
+for(const it of this.items){
+it.y+=it.vy*dt;if(it.y>H+R)it.dead=1;
+else if(touch(it.x,it.y,R*.85,it.l)){
+it.dead=1;
+if(it.ci===this.tg[it.l]){score(it.l,1,it.x,it.y-R,null,CLR[it.ci][1]);burst(it.x,it.y,CLR[it.ci][1],14);sfx.hit()}
+else{score(it.l,-1,it.x,it.y-R,T(`Bu ${CLR[it.ci][0]}! −1`,`Это ${['красное','жёлтое','синее','зелёное'][it.ci]}! −1`));sfx.bad()}
+}
+}
+this.items=this.items.filter(i=>!i.dead);
+},
+paint(){
+G.L.forEach((L,i)=>{
+const C=CLR[this.tg[i]],ch=Math.max(50,(H-TOP)*.12),cy=TOP+ch*.62,pulse=this.fl[i]>0?1+.06*Math.sin(G.clock*14):1;
+ctx.fillStyle=C[1];rr(L.x0+L.w*.06,cy-ch/2*pulse,L.w*.88,ch*pulse,ch/2);ctx.fill();ctx.strokeStyle='#fff';ctx.lineWidth=4;ctx.stroke();
+const t=T(`Faqat ${C[0].toUpperCase()}!`,`Только ${['КРАСНОЕ','ЖЁЛТОЕ','СИНЕЕ','ЗЕЛЁНОЕ'][this.tg[i]]}!`);let fz=Math.max(18,Math.min(U*5.5,L.w/9));ctx.font=`800 ${fz}px ${FONT}`;const w=ctx.measureText(t).width;if(w>L.w*.8)fz*=L.w*.8/w;
+txt(t,L.cx,cy+2,fz,'#fff');
+ctx.fillStyle='rgba(255,255,255,.35)';ctx.fillRect(L.x0+L.w*.1,cy+ch/2+6,L.w*.8*this.tt[i]/10,5);
+});
+for(const it of this.items)drawE(it.e,it.x,it.y,R*.85,it.rot);
+}
+});
+{const ORD=['rain','find','feed','fog','frog','eggs','dots','colors','balloon','fish','piano','whack','goalie','tower','fruit','snake','race','space','brick','hockey'];GAMES.sort((a,b)=>ORD.indexOf(a.id)-ORD.indexOf(b.id))}
 const G={state:'hub',n:1,L:[],score:[0,0,0],parts:[],floats:[],deco:[],dt:0,t:0,dur:60,count:0,shake:0,flash:0,seen:0,clock:0,rem:0,paused:false,slow:0,fast:0,mult:[0,0,0]};
 let GM=GAMES[0],wake=null;
 function lanes(){G.L=Array.from({length:G.n},(_,i)=>({i,x0:i*W/G.n,x1:(i+1)*W/G.n,w:W/G.n,cx:(i+.5)*W/G.n}))}
 addEventListener('resize',resize);resize();
-function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id))}
-$('#games').innerHTML=GAMES.map(g=>`<button class="gm" data-g="${g.id}"><i>${g.icon}</i><b>${g.name}</b><small>${g.short}</small></button>`).join('');
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id));$('#lang').style.display=id?'':'none'}
+function renderHub(){$('#games').innerHTML=GAMES.map(g=>`<button class="gm" data-g="${g.id}"><i>${g.icon}</i><b>${tr(g.name)}</b><small>${tr(g.short)}</small></button>`).join('')}
+renderHub();
 $('#games').addEventListener('click',e=>{const b=e.target.closest('.gm');if(!b)return;cfg.game=b.dataset.g;saveCfg();openSetup()});
-$('#foods').innerHTML=FOODS.map(f=>`<button class="food" data-f="${f[0]}"><i>${f[1]}</i>${f[2]}</button>`).join('');
+function renderFoods(){$('#foods').innerHTML=FOODS.map(f=>`<button class="food" data-f="${f[0]}"><i>${f[1]}</i>${tr(f[2])}</button>`).join('')}
+renderFoods();
 $('#foods').addEventListener('click',e=>{const b=e.target.closest('.food');if(!b)return;cfg.food=b.dataset.f;saveCfg();syncSetup()});
 document.querySelectorAll('.seg').forEach(seg=>{
 seg.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cfg[seg.dataset.k]=+b.dataset.v;saveCfg();syncSetup()});
@@ -946,12 +1219,12 @@ function syncSetup(){
 document.querySelectorAll('.food').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.f===cfg.food)));
 const np=Math.min(cfg.players,GM.maxP||3);
 document.querySelectorAll('.seg').forEach(seg=>seg.querySelectorAll('button').forEach(b=>{const k=seg.dataset.k,v=k==='players'?np:cfg[k];b.setAttribute('aria-pressed',String(b.dataset.v===String(v)));if(k==='players')b.style.display=+b.dataset.v>(GM.maxP||3)?'none':''}));
-$('#sLeg').innerHTML=GM.legend().map(l=>`<li><b>${l[0]}</b><span class="${l[2]?'good':'bad'}">${l[1]}</span></li>`).join('');
-$('#sTip').textContent=np>1?`${np} kishi: ekran ${np} boʻlakka boʻlinadi, har kim oʻz boʻlagida oʻynaydi. Telefonni tik yoki yotiq qoʻyish mumkin — yotiqda joy kengroq.`:"Kameradan 1,5–2 metr narida turing, qoʻllaringiz kadrda koʻrinsin.";
+$('#sLeg').innerHTML=GM.legend().map(l=>`<li><b>${l[0]}</b><span class="${l[2]?'good':'bad'}">${tr(l[1])}</span></li>`).join('');
+$('#sTip').textContent=np>1?T(`${np} kishi: ekran ${np} boʻlakka boʻlinadi, har kim oʻz boʻlagida oʻynaydi. Telefonni tik yoki yotiq qoʻyish mumkin — yotiqda joy kengroq.`,`${np} игрока: экран делится на ${np} части, каждый играет в своей. Телефон можно ставить вертикально или горизонтально — горизонтально просторнее.`):tr("Kameradan 1,5–2 metr narida turing, qoʻllaringiz kadrda koʻrinsin.");
 }
 function openSetup(){
 GM=GAMES.find(g=>g.id===cfg.game)||GAMES[0];
-$('#sIcon').textContent=GM.icon;$('#sName').textContent=GM.name;$('#sDesc').textContent=GM.desc;
+$('#sIcon').textContent=GM.icon;$('#sName').textContent=tr(GM.name);$('#sDesc').textContent=tr(GM.desc);
 $('#foodBox').style.display=GM.food?'':'none';
 syncSetup();G.state='setup';show('setup');$('#setup').scrollTop=0;
 }
@@ -974,19 +1247,19 @@ function results(){
 if(G.state!=='over')return;
 const s=G.score,box=$('#ovS');$('#ovI').textContent=GM.icon;
 const ov=GM.result&&GM.result();
-if(ov){$('#ovT').textContent=ov.title;box.innerHTML=ov.html;$('#ovB').textContent=ov.line}
+if(ov){$('#ovT').textContent=tr(ov.title);box.innerHTML=ov.html;$('#ovB').textContent=tr(ov.line)}
 else if(G.n===1){
 const key='ka_best_'+GM.id+'_'+cfg.time;let best=0;
 try{best=+localStorage.getItem(key)||0}catch(e){}
 const rec=s[0]>best;if(rec)try{localStorage.setItem(key,String(s[0]))}catch(e){}
-$('#ovT').textContent=s[0]===0?"Yana bir urinib koʻring":rec?"Yangi rekord!":"Ajoyib!";
-box.innerHTML=`<div class="sc win" style="border-color:${PCOL[0]}"><b>${s[0]}</b>ball</div>`;
-$('#ovB').textContent=`${GM.name} · eng yaxshi natija: ${Math.max(best,s[0])} ball`;
+$('#ovT').textContent=tr(s[0]===0?"Yana bir urinib koʻring":rec?"Yangi rekord!":"Ajoyib!");
+box.innerHTML=`<div class="sc win" style="border-color:${PCOL[0]}"><b>${s[0]}</b>${T('ball','очков')}</div>`;
+$('#ovB').textContent=`${tr(GM.name)} · ${T('eng yaxshi natija','рекорд')}: ${Math.max(best,s[0])} ${T('ball','очков')}`;
 }else{
 const ids=[...Array(G.n).keys()],mx=Math.max(...ids.map(i=>s[i])),top=ids.filter(i=>s[i]===mx),w=top.length>1?-1:top[0];
-$('#ovT').textContent=w<0?"Durang!":`${w+1}-oʻyinchi gʻolib!`;
-box.innerHTML=ids.map(i=>`<div class="sc${i===w?' win':''}" style="border-color:${PCOL[i]}"><b>${s[i]}</b>${i+1}-oʻyinchi</div>`).join('');
-$('#ovB').textContent=w<0?"Kuchlar teng — yana bir raund?":"Yutqazganlar revansh oladimi?";
+$('#ovT').textContent=w<0?tr("Durang!"):T(`${w+1}-oʻyinchi gʻolib!`,`Победил игрок ${w+1}!`);
+box.innerHTML=ids.map(i=>`<div class="sc${i===w?' win':''}" style="border-color:${PCOL[i]}"><b>${s[i]}</b>${T(`${i+1}-oʻyinchi`,`Игрок ${i+1}`)}</div>`).join('');
+$('#ovB').textContent=tr(w<0?"Kuchlar teng — yana bir raund?":"Yutqazganlar revansh oladimi?");
 }
 show('over');
 }
@@ -1027,7 +1300,7 @@ const c=Math.ceil(G.count),f=G.count-Math.floor(G.count);
 if(c>3)txt("Tayyormisiz?",W/2,H*.45,Math.min(U*11,W/8),'#fff6e6');
 else txt(String(c),W/2,H*.45,U*26*(.85+f*.35),'#fff6e6');
 txt(GM.hint(),W/2,H*.66,Math.max(18,Math.min(U*5,W/18)),'#ffc83d');
-if(n>1){const s=Math.max(18,Math.min(U*5.5,W/(n*7)));for(let i=0;i<n;i++)txt(`${i+1}-oʻyinchi`,(i+.5)*W/n,H*.82,s,PCOL[i])}
+if(n>1){const s=Math.max(18,Math.min(U*5.5,W/(n*7)));for(let i=0;i<n;i++)txt(T(`${i+1}-oʻyinchi`,`Игрок ${i+1}`),(i+.5)*W/n,H*.82,s,PCOL[i])}
 }
 if(G.clock-G.seen>1.5)txt(mouseMode?"Kursorni oʻyin maydoniga olib keling":"Qoʻllaringizni kameraga koʻrsating",W/2,H-SAB-Math.max(80,U*12),Math.max(16,Math.min(U*4.2,W/22)),'#ffc83d');
 }
@@ -1075,7 +1348,7 @@ else if(n==='NotFoundError'||n==='OverconstrainedError')m="Kamera topilmadi. Qur
 else if(n==='NotReadableError')m="Kamera boshqa dastur tomonidan band. Zoom, Telegram kabi ilovalarni yopib, qayta urining.";
 else if(n==='Insecure')m="Bu oynada kamera ishlamaydi. Havolani Safari yoki Chrome’da oching.";
 else m="AI modelni yuklab boʻlmadi. Internet aloqasini tekshirib, qayta urining.";
-$('#errT').textContent=m;G.state='setup';show('err');
+$('#errT').textContent=tr(m);G.state='setup';show('err');
 }
 async function go(){
 mouseMode=false;$('#mTag').classList.remove('on');
@@ -1100,6 +1373,17 @@ const p=(d.fullscreenElement||d.webkitFullscreenElement)?(d.exitFullscreen||d.we
 Promise.resolve(p).catch(()=>{});
 }catch(e){}
 });
+const STATIC=[];
+try{const tw=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;while(n=tw.nextNode()){if(n.parentElement.closest('script,#lang'))continue;const t=n.nodeValue.trim();if(t)STATIC.push([n,n.nodeValue,t])}}catch(e){}
+function setLang(l){
+LANG=l;try{localStorage.setItem('ka_lang',l)}catch(e){}
+document.documentElement.lang=l==='ru'?'ru':'uz';document.title=tr('Kamera Arena');
+for(const[n,orig,t]of STATIC)n.nodeValue=orig.replace(t,tr(t));
+document.querySelectorAll('#lang button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.l===l)));
+renderHub();renderFoods();if(G.state==='setup')openSetup();
+}
+$('#lang').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setLang(b.dataset.l)});
+setLang(LANG);
 if(location.hash.length>1){const g=GAMES.find(g=>g.id===location.hash.slice(1));if(g){cfg.game=g.id;openSetup()}}
 }
 </script>
