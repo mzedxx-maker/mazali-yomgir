@@ -235,7 +235,7 @@ const RU={
 "Har bir kubik: +1":"Каждый кубик: +1","Juda aniq qoʻyilsa: +2":"Идеально ровно: +2","Tushib ketsa — yangi minora":"Упал — новая башня","Yangi minora!":"Новая башня!",
 "Ranglar":"Цвета","Faqat aytilgan rangni tuting":"Ловите только нужный цвет","Tepada qaysi rang kerakligi yoziladi: qizil, sariq, koʻk yoki yashil. Faqat oʻsha rangdagi narsalarni tuting! Ranglarni oʻrganish uchun.":"Сверху написано, какой цвет нужен: красный, жёлтый, синий или зелёный. Ловите только предметы этого цвета! Учим цвета.","Faqat aytilgan rangni tuting!":"Ловите только нужный цвет!",
 "Toʻgʻri rang: +1":"Правильный цвет: +1","Boshqa rang: −1":"Другой цвет: −1",
-"Kaktus: −1 (3 soniyada yoʻqoladi)":"Кактус: −1 (исчезает через 3 секунды)",
+"Kaktus: −1 (5 soniyada yoʻqoladi)":"Кактус: −1 (исчезает через 5 секунд)","Magnit: tangalar mashinaga yopishadi":"Магнит: монеты притягиваются к машине",
 "Futbol":"Футбол",
 "Ikki kishi: raqib darvozasiga gol uring":"Двое: забейте гол в ворота соперника",
 "Haqiqiy futbol! Chapdagi va oʻngdagi oʻyinchi qoʻli bilan oʻz futbolchisini boshqaradi. Toʻpni tepib, raqib darvozasiga gol uring va oʻz darvozangizni himoya qiling. Faqat 2 kishi uchun.":"Настоящий футбол! Игроки слева и справа управляют своим футболистом рукой. Бейте по мячу, забивайте в ворота соперника и защищайте свои. Только для 2 игроков.",
@@ -734,11 +734,13 @@ line:s>b?"Ajoyib oʻyin! Yana bir raund?":"Revansh olasizmi?"};
 GAMES.push({id:'race',name:"Gonka",icon:'🏎️',hudIcon:()=>'🚗',short:"Toʻsiqlarni aylanib oʻting",
 desc:"Mashinangiz qoʻlingiz ortidan yuradi. Toʻsiqlardan qochib, tangalarni yigʻing.",
 hint:()=>"Qoʻlingizni chapga-oʻngga suring!",
-legend:()=>[['🪙','Tanga: +1',1],['⛽','Yoqilgʻi: +3',1],['💎','Olmos: +5',1],['🛡️','Qalqon: 5 s toʻsiqlar qoʻrqinchli emas',1],['🧲','Magnit: tangalar oʻzi keladi',1],['🚧','Toʻsiqqa urilish: −2',0]],
+legend:()=>[['🪙','Tanga: +1',1],['⛽','Yoqilgʻi: +3',1],['💎','Olmos: +5',1],['🛡️','Qalqon: 5 s toʻsiqlar qoʻrqinchli emas',1],['🧲','Magnit: tangalar mashinaga yopishadi',1],['🚧','Toʻsiqqa urilish: −2',0]],
 start(){this.S=G.L.map(L=>({x:L.cx,obs:[],t:.6,inv:0,sc:0,sh:0,mg:0,sk:1}))},
-place(s,L,Rk){
-const m=Rk*.9,y=-Rk*1.5,r=Rk*.95,pad=Rk*.85,blk=s.obs.filter(o=>o.k==='obs'&&Math.abs(o.y-y)<Rk*8).map(o=>[o.x-o.r-pad,o.x+o.r+pad]);
-for(let t=0;t<16;t++){const x=L.x0+r+rnd()*Math.max(1,L.w-2*r);if(maxGap(L.x0+m,L.x1-m,[...blk,[x-r-pad,x+r+pad]])>=Rk*.9)return x}
+place(s,L,Rk,fn){
+const m=Rk*.9,y=-Rk*1.5,r=Rk*.95,pad=Rk*.85,end=H*.8+Rk*2,band=Rk*5.5;
+const meets=o=>{const d0=o.y-y,df=(o.f||1)-fn,tm=Math.max(0,Math.min((end-o.y)/(o.f||1),(end-y)/fn)),d1=d0+df*tm;return Math.min(Math.abs(d0),Math.abs(d1),d0*d1<0?0:1e9)<band};
+const mt=s.obs.filter(o=>o.k==='obs'&&meets(o)),blk=mt.map(o=>[o.x-o.r-pad,o.x+o.r+pad]);
+for(let t=0;t<16;t++){const x=L.x0+r+rnd()*Math.max(1,L.w-2*r);if(mt.some(o=>Math.abs(o.x-x)<o.r+r+Rk*.15))continue;if(maxGap(L.x0+m,L.x1-m,[...blk,[x-r-pad,x+r+pad]])>=Rk*.9)return x}
 return null;
 },
 step(dt,p){
@@ -749,15 +751,15 @@ if(c.seen)s.x+=(clamp(c.x,L.x0+m,L.x1-m)-s.x)*Math.min(1,dt*14);
 s.sc=(s.sc+v*dt)%(H*.2);s.inv=Math.max(0,s.inv-dt);s.sh=Math.max(0,s.sh-dt);s.mg=Math.max(0,s.mg-dt);
 s.t-=dt;if(s.t<=0){
 const q=rnd();let k=q<.3?'coin':q<.36?'fuel':G.t<3?'coin':q<.4?'shield':q<.44?'mag':q<.46?'gem':'obs',x=L.x0+Rk+rnd()*Math.max(1,L.w-Rk*2);
-if(k==='obs'){const px=this.place(s,L,Rk);if(px==null)k='coin';else x=px}
-const car=k==='obs'&&rnd()<.45;
-s.obs.push({k,car,col:pickA(['#e0e4ea','#ffb02e','#7cdc6a','#c08bff','#ff7ab8']),e:{coin:'🪙',fuel:'⛽',shield:'🛡️',mag:'🧲',gem:'💎'}[k]||pickA(['🚧','🪨','🛢️','🚧']),x,y:-Rk*1.5,r:Rk*(k==='obs'?.95:.75)});
+let car=k==='obs'&&rnd()<.45;
+if(k==='obs'){const px=this.place(s,L,Rk,car?.55:1);if(px==null){k='coin';car=false}else x=px}
+s.obs.push({k,car,f:car?.55:1,col:pickA(['#e0e4ea','#ffb02e','#7cdc6a','#c08bff','#ff7ab8']),e:{coin:'🪙',fuel:'⛽',shield:'🛡️',mag:'🧲',gem:'💎'}[k]||pickA(['🚧','🪨','🛢️','🚧']),x,y:-Rk*1.5,r:Rk*(k==='obs'?.95:.75)});
 if(k==='coin'&&rnd()<.35)for(let j=1;j<4;j++)s.obs.push({k,e:'🪙',x,y:-Rk-j*Rk*1.7,r:Rk*.75});
 s.t=(.85-.4*p)*(.7+rnd()*.6);
 }
 for(const o of s.obs){
-o.y+=v*dt;if(o.y>H+R*2)o.dead=1;
-if(s.mg>0&&(o.k==='coin'||o.k==='gem')&&o.y>H*.15&&o.y<cy)o.x+=(s.x-o.x)*Math.min(1,dt*4);
+o.y+=v*dt*(o.f||1);if(o.y>H+R*2)o.dead=1;
+if(s.mg>0&&(o.k==='coin'||o.k==='gem')&&o.y>TOP&&o.y<cy+Rk){o.mag=1;o.x+=(s.x-o.x)*Math.min(1,dt*6);o.y+=(cy-o.y)*Math.min(1,dt*2.2)}
 if(!o.dead&&Math.hypot(o.x-s.x,o.y-cy)<o.r+Rk*.7){
 if(o.k==='obs'){if(s.sh>0){o.dead=1;score(i,1,o.x,o.y-R,"Bum! +1",'#9be7ff');burst(o.x,o.y,'#9be7ff',16);sfx.hit()}else if(s.inv<=0){o.dead=1;s.inv=1.3;score(i,-2,s.x,cy-R*1.5,"Avariya −2");burst(o.x,o.y,'#ffb02e',18);boom()}}
 else if(o.k==='shield'){o.dead=1;s.sh=5;float(o.x,o.y-R,"Qalqon!",'#9be7ff');burst(o.x,o.y,'#9be7ff',18);sfx.big()}
@@ -777,7 +779,7 @@ ctx.fillStyle='rgba(255,255,255,.75)';ctx.fillRect(L.x0+pad,0,4,H);ctx.fillRect(
 ctx.fillStyle='rgba(255,255,255,.5)';
 for(let y=-H*.2+s.sc;y<H;y+=H*.2)ctx.fillRect(L.cx-3,y,6,H*.09);
 const Rk=R*(s.sk||1);
-for(const o of s.obs){if(o.car){ctx.save();ctx.translate(o.x,o.y);ctx.rotate(Math.PI);topCar(0,0,Rk*1.3,Rk*2.15,o.col,'#333');ctx.restore()}else drawE(o.e,o.x,o.y,o.r,0,o.k==='gem'?'120,210,255':o.k==='shield'||o.k==='mag'?'255,255,255':null)}
+for(const o of s.obs){if(o.car){ctx.fillStyle='rgba(0,0,0,.22)';rr(o.x-Rk*.55,o.y-Rk*.95,Rk*1.3,Rk*2.15,Rk*.4);ctx.fill();topCar(o.x,o.y,Rk*1.3,Rk*2.15,o.col,'#333')}else{if(o.mag)circ(o.x,o.y,o.r*1.25,'rgba(255,214,64,.25)');drawE(o.e,o.x,o.y,o.r,0,o.k==='gem'?'120,210,255':o.k==='shield'||o.k==='mag'?'255,255,255':null)}}
 if(s.inv<=0||Math.floor(s.inv*10)%2){ctx.fillStyle='rgba(0,0,0,.25)';rr(s.x-Rk*.62,cy-Rk*1.1,Rk*1.45,Rk*2.4,Rk*.45);ctx.fill();topCar(s.x,cy,Rk*1.45,Rk*2.4,PCOL[i])}
 if(s.sh>0&&(s.sh>1.2||Math.floor(s.sh*8)%2))circ(s.x,cy,Rk*1.45,'rgba(120,210,255,.18)','#9be7ff',3);
 if(s.mg>0)drawE('🧲',s.x+Rk*1.1,cy-Rk*1.1,Rk*.4);if(ctrl[i].seen)circ(ctrl[i].x,ctrl[i].y,U*1.6,PCOL[i],'#fff',2);
@@ -1066,12 +1068,12 @@ ctx.fillStyle='rgba(110,70,30,.9)';ctx.beginPath();ctx.ellipse(h.x,h.y+h.r*.18,h
 GAMES.push({id:'snake',name:"Ilon",icon:'🐍',short:"Ilonni barmoq bilan yetaklang",
 desc:"Ilonning boshi koʻrsatkich barmogʻingiz ortidan yuradi: qoʻlni qimirlatsangiz yuradi, toʻxtatsangiz toʻxtaydi. Mevalarni yeb uzayting, kaktusdan qoching!",
 hint:()=>"Barmogʻingizni yurgizing — ilon ergashadi!",
-legend:()=>[['🍎','Meva: +1 va uzayadi',1],['⭐','Yulduz: 5 s kamalak, ×2 ball',1],['💎','Olmos: +3',1],['🧲','Magnit: mevalar oʻzi keladi',1],['🌵','Kaktus: −1 (3 soniyada yoʻqoladi)',0]],
+legend:()=>[['🍎','Meva: +1 va uzayadi',1],['⭐','Yulduz: 5 s kamalak, ×2 ball',1],['💎','Olmos: +3',1],['🧲','Magnit: mevalar oʻzi keladi',1],['🌵','Kaktus: −1 (5 soniyada yoʻqoladi)',0]],
 FR:['🍎','🍓','🍊','🍌','🍇','🍒','🍉'],
 start(){this.S=G.L.map(L=>{const s={x:L.cx,y:(TOP+H)/2,a:-Math.PI/2,len:6,tr:[{x:L.cx,y:(TOP+H)/2}],food:[],mine:[],star:null,rb:0,ph:0,pw:[],mg:0,mt:3};for(let k=0;k<4;k++)this.put(s,L,'f');return s})},
 maxLen(L){return clamp(Math.round(L.w*(H-TOP)/(R*R*7)),10,34)},
 spot(s,L){const m=R*1.2;let best=null,bd=-1;for(let k=0;k<40;k++){const x=L.x0+m+rnd()*Math.max(1,L.w-m*2),y=TOP+m+rnd()*Math.max(1,H-TOP-m*2);if(Math.hypot(x-s.x,y-s.y)<R*3)continue;let d=1e9;for(let j=0;j<s.tr.length;j+=3)d=Math.min(d,Math.hypot(x-s.tr[j].x,y-s.tr[j].y));for(const f of s.food)d=Math.min(d,Math.hypot(x-f.x,y-f.y)*1.4);if(d>R*1.6)return{x,y};if(d>bd){bd=d;best={x,y}}}return best||{x:L.cx,y:TOP+m}},
-put(s,L,t){const q=this.spot(s,L);if(t==='m')s.mine.push({...q,e:'🌵',life:3});else if(t==='s')s.star={...q,e:'⭐',life:6};else s.food.push({...q,e:pickA(this.FR),ph:rnd()*7})},
+put(s,L,t){const q=this.spot(s,L);if(t==='m')s.mine.push({...q,e:'🌵',life:5});else if(t==='s')s.star={...q,e:'⭐',life:5};else s.food.push({...q,e:pickA(this.FR),ph:rnd()*7})},
 step(dt,p){
 const seg=R*.45;
 G.L.forEach((L,i)=>{
@@ -1089,7 +1091,7 @@ for(const m of s.mine){m.life-=dt;if(m.life<=0)m.dead=1}
 for(const m of s.mine)if(!m.dead&&Math.hypot(m.x-s.x,m.y-s.y)<R*.7){m.dead=1;score(i,-1,m.x,m.y-R);s.len=Math.max(4,s.len-3);burst(m.x,m.y,'#ffb02e',18);sfx.bad()}
 if(s.star){s.star.life-=dt;if(Math.hypot(s.star.x-s.x,s.star.y-s.y)<hr){s.rb=5;float(s.star.x,s.star.y-R,"Kamalak! ×2",'#ffd84d');burst(s.star.x,s.star.y,'#ffd84d',24);sfx.big();s.star=null}else if(s.star.life<=0)s.star=null}
 else if(G.t>4&&rnd()<dt*.1)this.put(s,L,'s');
-if(G.t>3&&s.pw.length<1&&rnd()<dt*.12){const q=this.spot(s,L);s.pw.push({...q,k:rnd()<.5?'g':'m',life:7})}
+if(G.t>3&&s.pw.length<1&&rnd()<dt*.12){const q=this.spot(s,L);s.pw.push({...q,k:rnd()<.5?'g':'m',life:5})}
 for(const w of s.pw){w.life-=dt;if(Math.hypot(w.x-s.x,w.y-s.y)<hr){w.dead=1;if(w.k==='g')score(i,3,w.x,w.y-R,null,'#9be7ff');else{s.mg=5;float(w.x,w.y-R,"Magnit!",'#ff9ad0')}burst(w.x,w.y,w.k==='g'?'#9be7ff':'#ff7ab8',20);sfx.big()}else if(w.life<=0)w.dead=1}
 s.pw=s.pw.filter(w=>!w.dead);
 if(s.mg>0)for(const f of s.food){const k=Math.min(1,dt*1.6);f.x+=(s.x-f.x)*k;f.y+=(s.y-f.y)*k}
@@ -1108,8 +1110,8 @@ for(let k=0;k<s.tr.length;k++){if(k)acc+=Math.hypot(s.tr[k].x-s.tr[k-1].x,s.tr[k
 for(let k=pts.length-1;k>=1;k--){const q=pts[k],r2=R*(.5-.22*k/Math.max(1,pts.length));circ(q.x,q.y,r2,s.rb>0?RB[(k+Math.floor(G.clock*8))%6]:(k%2?PCOL[i]:`rgba(${PRGB[i]},.75)`),'rgba(0,0,0,.25)',1)}
 for(const f of s.food)drawE(f.e,f.x,f.y+Math.sin(G.clock*3+f.ph)*U*.6,R*.8,0,'255,255,255');
 for(const m of s.mine)drawE(m.e,m.x,m.y,R*.8,0,'255,60,40',m.life<1?(Math.floor(m.life*10)%2?1:.35):1);
-if(s.star)drawE('⭐',s.star.x,s.star.y,R*(.8+.1*Math.sin(G.clock*8)),G.clock,'255,214,64');
-for(const w of s.pw)drawE(w.k==='g'?'💎':'🧲',w.x,w.y,R*(.7+.08*Math.sin(G.clock*7)),0,w.k==='g'?'120,210,255':'255,120,200',w.life<1.5?(Math.floor(w.life*8)%2?1:.4):1);
+if(s.star)drawE('⭐',s.star.x,s.star.y,R*(.8+.1*Math.sin(G.clock*8)),G.clock,'255,214,64',s.star.life<1?(Math.floor(s.star.life*10)%2?1:.35):1);
+for(const w of s.pw)drawE(w.k==='g'?'💎':'🧲',w.x,w.y,R*(.7+.08*Math.sin(G.clock*7)),0,w.k==='g'?'120,210,255':'255,120,200',w.life<1?(Math.floor(w.life*10)%2?1:.35):1);
 circ(s.x,s.y,R*.68,s.rb>0?'#ffd84d':PCOL[i],'#fff',3);
 const ex=Math.cos(s.a),ey=Math.sin(s.a),px=-ey,py=ex;
 for(const sg of[-1,1]){circ(s.x+ex*R*.22+px*R*.28*sg,s.y+ey*R*.22+py*R*.28*sg,R*.17,'#fff');circ(s.x+ex*R*.3+px*R*.28*sg,s.y+ey*R*.3+py*R*.28*sg,R*.08,'#111')}
